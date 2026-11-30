@@ -304,3 +304,8 @@ noeud *crash_data(FILE *f) {
 
 
 
+// recherche et affiche 
+
+
+ 
+
