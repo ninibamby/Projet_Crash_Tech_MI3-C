@@ -224,7 +224,7 @@ void afficher_pyramide_age(liste *l) {                                 //procéd
 
 
 
-void afficher_pyramide_age_par_genre(liste *l) {
+void afficher_pyramide_par_genre(liste *l) {
 
     if (l == NULL || l->premier == NULL) {
         printf("La liste est vide.\n");
