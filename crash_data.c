@@ -204,7 +204,7 @@ void libererAVL(noeud *a) {
     free(a);
 }
 
-noeud *rechercheOuCree(noeud *a, voiture v) {
+noeud *rechercheOuCree(noeud *a, voiture v) {       //rechrche si le noeud existe deja sinon en cree un nouveau 
     noeud *n = rechercheAVL(a, v.id);
 
     if (n != NULL)
@@ -244,13 +244,13 @@ noeud *crash_data(FILE *f) {
     victime *vic;
     char cle[40];
 
-    while ((data = recup_data(f)) != NULL) {
+    while ((data = recup_data(f)) != NULL) {// recupere toute les lignes du fichier une par une 
 
-        sprintf(cle, "%d%s", data->year, data->collision_id);
-        n = rechercheAVL(arbre, cle);
+        sprintf(cle, "%d%s", data->year, data->collision_id); // cree la cle anee+id accident 
+        n = rechercheAVL(arbre, cle);       //regarde si le noeud existe 
         v = NULL;
         if (n != NULL){
-            v = rechercheVoiture(n->voitures, data->vehicle_id);
+            v = rechercheVoiture(n->voitures, data->vehicle_id); 
         }
         vic = creevictime();
 
@@ -302,9 +302,97 @@ noeud *crash_data(FILE *f) {
     return arbre;
 }
 
+int lireChiffres(char *message, char *chaine, int taille, int max){
 
+    printf("%s", message);
 
-// recherche et affiche 
+    if (fgets(chaine, taille, stdin) == NULL)
+
+        return 0;
+
+    /* Verifier si la saisie est trop longue */
+
+    if (strchr(chaine, '\n') == NULL){
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
+        return 0;
+    }
+
+    chaine[strcspn(chaine, "\n")] = '\0';
+    int longueur = strlen(chaine);
+    if (longueur == 0 || longueur > max){
+        return 0;
+    }
+    for (int i = 0; i < longueur; i++) {
+
+        if (chaine[i] < '0' || chaine[i] > '9'){
+
+            return 0;
+        }
+    }
+
+    return 1;
+
+}
+
+void consulterAccident(noeud *arbre){
+
+    char annee[5];
+    char crash_id[9];
+    char cle[13];
+
+    printf("\n===== CONSULTER UN ACCIDENT =====\n");
+
+    if (arbre == NULL){
+        printf("Aucun accident dans la base.\n");
+        return;
+    }
+
+    // Demander l'année 
+
+    if (!lireChiffres("Annee : ", annee, sizeof(annee), 4)){
+
+        return;
+    }
+    if (strlen(annee) != 4){
+        printf("L'annee doit contenir 4 chiffres.\n");
+
+        return;
+    }
+
+    /* Demander le Crash ID */
+
+    if (!lireChiffres("Crash ID : ", crash_id,sizeof(crash_id), 8)){
+
+        return;
+    }
+
+    /* Construire la clé avec des zeros devant le Crash ID */
+
+    int longueur = strlen(crash_id);
+    strcpy(cle, annee);
+    for (int i = 0; i < 8 - longueur; i++){
+
+        strcat(cle, "0");
+    }
+    strcat(cle, crash_id);
+
+    printf("Cle recherchee : %s\n", cle);
+
+    /* Rechercher dans l'AVL */
+
+    noeud *accident = rechercheAVL(arbre, cle);
+
+    if (accident == NULL){
+        printf("Aucun accident trouve.\n");
+        return;
+    }
+
+    printf("Accident trouve !\n");
+
+    afficherAccident(accident);
+
+}
 
 
  
