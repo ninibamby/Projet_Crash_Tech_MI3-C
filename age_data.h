@@ -26,4 +26,5 @@ stat_age *creerchainon();
 liste initialiserliste();
 int rechercher_age();
 void ajouter_age();
+void afficher_pyaramide_par_type(liste *l);
 
