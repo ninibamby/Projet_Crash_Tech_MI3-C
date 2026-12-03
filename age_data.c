@@ -42,12 +42,8 @@ switch(genre){
     a->femme++;
   break;
   
-  case 3 :
-    a->genre_inconnu++;
-  break;
-
   default : 
-    printf("erreur");
+   a->genre_inconnu++;;
   break;
 }
 
@@ -66,7 +62,7 @@ switch(type_usager){
   break;
 
   default : 
-    printf("erreur");
+    a->type_inconuu++;
   break;
 }
 }
