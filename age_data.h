@@ -23,7 +23,7 @@ stat_age *dernier;
 
 void ajouter_sats(chainon *a, int genre, int type_usager);
 stat_age *creerchainon(int a);
-liste initialiserliste();
+liste initialiserliste(liste l);
 int rechercher_age();
 void ajouter_age();
 void afficher_pyaramide_par_type(liste *l);
