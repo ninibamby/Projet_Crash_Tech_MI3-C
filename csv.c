@@ -18,7 +18,7 @@ CsvData *recup_data(FILE *f) {
 
     while (fgets(ligne, sizeof(ligne), f) != NULL) {
 
-        CsvData *data = malloc(sizeof(CsvData));
+        CsvData *data = malloc(sizeof(CsvData));    //cree un chainon CvsData et le remplit 
 
         if (data == NULL)
             exit(EXIT_FAILURE);
@@ -50,6 +50,13 @@ void close_csv(FILE *f) {
         fclose(f);
 
     }
+}
+
+void viderBuffer(){
+
+    int c;
+
+    while ((c = getchar()) != '\n' && c != EOF);
 }
 
   

@@ -26,6 +26,7 @@ int openf(char* nom, FILE** f);
 
 void close_csv(FILE *f);
 
+void viderBuffer();
 
 
 #endif
