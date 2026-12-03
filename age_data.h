@@ -21,7 +21,7 @@ stat_age *dernier;
 }liste;
 
 
-void ajouter_sats();
+void ajouter_sats(chainon *a, int genre, int type_usager);
 stat_age *creerchainon();
 liste initialiserliste();
 int rechercher_age();
