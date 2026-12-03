@@ -28,7 +28,7 @@ l->dernier = NULL;
   return l;
 }
 
-void ajouter_sats(chainon *a, int genre, int type_usager){         //procédure permettant d'incrémenter des statistiques à un chainon contenant un age
+void ajouter_sats(stat_age *a, int genre, int type_usager){         //procédure permettant d'incrémenter des statistiques à un chainon contenant un age
 if(a==NULL){
 return;
 }
