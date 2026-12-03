@@ -10,6 +10,7 @@ int genre_inconnu;
 int conducteurs;
 int passagers;
 int pietons;
+int type_inconnu;
 struct stat_age *suivant;
 }stat_age; 
 
