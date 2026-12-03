@@ -20,7 +20,7 @@ stat_age *premier;
 stat_age *dernier;
 }liste;
 
-
+void ajouter_age(int age, liste *l);
 void ajouter_sats(stat_age *a, int genre, int type_usager);
 stat_age *creerchainon(int a);
 liste initialiserliste(liste l);
@@ -28,6 +28,6 @@ int rechercher_age(int age, liste *l);
 void ajouter_age(int age, liste *l);
 void afficher_pyaramide_par_type(liste *l);
 void afficher_pyramide_age_par_genre(liste *l);
-void afficher_pyramide(liste *l);
+void afficher_pyramide_age(liste *l);
 
 
