@@ -225,7 +225,9 @@ void afficher_pyramide_age(liste *l) {                                 //procéd
     printf("\n=======================================\n");
 }
 
-void afficher_pyramide_age_par_genre(liste *l) {
+
+
+void afficher_pyramide_age_par_genre(liste *l) {                             //procédure permettant d'afficher la pyramide des ages par genre
 
     if (l == NULL || l->premier == NULL) {
         printf("La liste est vide.\n");
@@ -289,7 +291,7 @@ void afficher_pyramide_age_par_genre(liste *l) {
         }
     }
 
-void afficher_pyaramide_par_type(liste *l){
+void afficher_pyaramide_par_type(liste *l){                                   //procédure permettant d'afficher la pyramide des ages par type d'usagers
   if (l == NULL || l->premier == NULL) {
         printf("La liste est vide.\n");
         return;
