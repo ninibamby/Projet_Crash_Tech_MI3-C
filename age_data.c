@@ -223,61 +223,53 @@ void afficher_pyramide_age(liste *l) {                                 //procéd
 
 
 
-void afficher_pyramide_age_par_genre(liste *l) {                             //procédure permettant d'afficher la pyramide des ages par genre
+
+void afficher_pyramide_par_genre(liste *l) {
 
     if (l == NULL || l->premier == NULL) {
         printf("La liste est vide.\n");
         return;
     }
 
-    stat_age *courant = l->premier;
+    stat_age *courant;
+    int total_homme = 0;
+    int total_femme = 0;
+    int total_inconnu = 0;
 
-    int total_genre = 0;
-    int total_type = 0;
+    // Calcul des totaux pour chaque genre
+    courant = l->premier;
 
-    // Calcul des totaux
     while (courant != NULL) {
-
-        total_genre += courant->homme
-                     + courant->femme
-                     + courant->genre_inconnu;
-
-        total_type += courant->conducteurs
-                    + courant->passagers
-                    + courant->pietons;
+        total_homme += courant->homme;
+        total_femme += courant->femme;
+        total_inconnu += courant->genre_inconnu;
 
         courant = courant->suivant;
     }
 
-    courant = l->premier;
+    // PYRAMIDE DES HOMMES
+    printf("\n========================================\n");
+    printf("          PYRAMIDE DES HOMMES\n");
+    printf("========================================\n");
+    printf("Total hommes : %d\n\n", total_homme);
 
-    printf("\n========== PYRAMIDE DES AGES PAR GENRE ==========\n");
-
-    if (total_genre > 0) {
+    if (total_homme == 0) {
+        printf("Aucun homme dans les donnees.\n");
+    }
+    else {
+        courant = l->premier;
 
         while (courant != NULL) {
 
-            printf("\nAge : %d ans\n", courant->age);
+            float pourcentage =
+                courant->homme * 100.0 / total_homme;
 
-            printf("Hommes : %.2f%% ",
-                courant->homme * 100.0 / total_genre);
+            printf("%3d ans | %6.2f%% | ",
+                   courant->age, pourcentage);
 
-            int i;
-            for (i = 0; i < courant->homme * 100 / total_genre; i++) {
-                printf("*");
-            }
+            int nb_etoiles = (int)(pourcentage * 2);
 
-            printf("\nFemmes : %.2f%% ",
-                courant->femme * 100.0 / total_genre);
-
-            for (i = 0; i < courant->femme * 100 / total_genre; i++) {
-                printf("*");
-            }
-
-            printf("\nGenre inconnu : %.2f%% ",
-                courant->genre_inconnu * 100.0 / total_genre);
-
-            for (i = 0; i < courant->genre_inconnu * 100 / total_genre; i++) {
+            for (int i = 0; i < nb_etoiles; i++) {
                 printf("*");
             }
 
@@ -286,6 +278,74 @@ void afficher_pyramide_age_par_genre(liste *l) {                             //p
             courant = courant->suivant;
         }
     }
+
+    // PYRAMIDE DES FEMMES
+    printf("\n========================================\n");
+    printf("          PYRAMIDE DES FEMMES\n");
+    printf("========================================\n");
+    printf("Total femmes : %d\n\n", total_femme);
+
+    if (total_femme == 0) {
+        printf("Aucune femme dans les donnees.\n");
+    }
+    else {
+        courant = l->premier;
+
+        while (courant != NULL) {
+
+            float pourcentage =
+                courant->femme * 100.0 / total_femme;
+
+            printf("%3d ans | %6.2f%% | ",
+                   courant->age, pourcentage);
+
+            int nb_etoiles = (int)(pourcentage * 2);
+
+            for (int i = 0; i < nb_etoiles; i++) {
+                printf("*");
+            }
+
+            printf("\n");
+
+            courant = courant->suivant;
+        }
+    }
+
+    // PYRAMIDE DU GENRE INCONNU
+    printf("\n========================================\n");
+    printf("          PYRAMIDE GENRE INCONNU\n");
+    printf("========================================\n");
+    printf("Total genre inconnu : %d\n\n", total_inconnu);
+
+    if (total_inconnu == 0) {
+        printf("Aucun genre inconnu dans les donnees.\n");
+    }
+    else {
+        courant = l->premier;
+
+        while (courant != NULL) {
+
+            float pourcentage =
+                courant->genre_inconnu * 100.0 / total_inconnu;
+
+            printf("%3d ans | %6.2f%% | ",
+                   courant->age, pourcentage);
+
+            int nb_etoiles = (int)(pourcentage * 2);
+
+            for (int i = 0; i < nb_etoiles; i++) {
+                printf("*");
+            }
+
+            printf("\n");
+
+            courant = courant->suivant;
+        }
+    }
+
+    printf("\n========================================\n");
+}
+
 
 void afficher_pyaramide_par_type(liste *l){                                   //procédure permettant d'afficher la pyramide des ages par type d'usagers
   if (l == NULL || l->premier == NULL) {
