@@ -52,10 +52,13 @@ noeud *creenoeud(char *cle) {
 }
 
 voiture *rechercheVoiture(voiture *v, char *id) {
+    if (id == NULL){
+    return NULL;
+    }
     while (v != NULL) {
-        if (strcmp(v->id, id) == 0){
-            return v;
-        }
+    if (v->id != NULL && strcmp(v->id, id) == 0) {
+    return v;
+    }
         v = v->suivant;
     }
     return NULL;
@@ -151,7 +154,7 @@ noeud *equilibrageAVL(noeud *a) {
     if (a == NULL)
         return NULL;
 
-    if (a->equilibre >= 2) {
+    if (a->equilibre >= 2 && a->droite != NULL){
         if( a->droite->equilibre >= 0){
             return rotationGauche(a);
         }
@@ -160,7 +163,7 @@ noeud *equilibrageAVL(noeud *a) {
         }
     }
 
-    if (a->equilibre <= -2) {
+    if (a->equilibre <= -2 && a->gauche !=NULL) {
         if (a->gauche->equilibre <= 0)
             return rotationDroite(a);
         else
@@ -210,7 +213,7 @@ noeud *rechercheOuCree(noeud *a, voiture v) {       //rechrche si le noeud exist
     if (n != NULL)
         return n;
 
-    return creenoeud(v);
+    return creenoeud(v.id);
 }
 
 noeud *insertionAVL(noeud *a, char *cle, voiture *v) {
