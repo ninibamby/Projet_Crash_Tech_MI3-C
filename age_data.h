@@ -28,7 +28,7 @@ liste initialiserliste(liste l);
 int rechercher_age(int age, liste *l);
 void ajouter_age(int age, liste *l);
 void afficher_pyaramide_par_type(liste *l);
-void afficher_pyramide_age_par_genre(liste *l);
+void afficher_pyramide_par_genre(liste *l);
 void afficher_pyramide_age(liste *l);
 void age_data(FILE *f, liste *l);
 
