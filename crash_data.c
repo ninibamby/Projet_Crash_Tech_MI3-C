@@ -338,6 +338,41 @@ int lireChiffres(char *message, char *chaine, int taille, int max){
 
 }
 
+
+void afficherAccident(noeud *a){
+
+    if (a == NULL) {
+        printf("Accident introuvable.\n");
+        return;
+    }
+    printf("\n========== ACCIDENT ==========\n");
+    printf("Cle de l'accident : %s\n", a->cle);
+    voiture *v = a->voitures;
+    int numero_voiture = 1;
+
+    while (v != NULL) {
+        printf("\n--- Voiture %d ---\n", numero_voiture);
+        printf("Identifiant : %s\n", v->id);
+        printf("Type d'utilisation : %d\n", v->purpose);
+        victime *vic = v->victimes;
+        int numero_victime = 1;
+
+        while (vic != NULL) {
+            printf("\n  Victime %d :\n", numero_victime);
+            printf("  Age : %d ans\n", vic->age);
+            printf("  Genre : %d\n", vic->genre);
+            printf("  Gravite : %d\n", vic->gravite);
+            printf("  Type d'usager : %d\n", vic->type);
+            vic = vic->suivant;
+            numero_victime++;
+        }
+        v = v->suivant;
+        numero_voiture++;
+    }
+    printf("\n==============================\n");
+}
+
+
 void consulterAccident(noeud *arbre){
 
     char annee[5];
