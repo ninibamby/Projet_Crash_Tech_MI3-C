@@ -495,23 +495,37 @@ void consulterAccident(noeud *arbre){
 
         // Demander si on continue
 
-        valide = 0;
+        int choix;
 
-        while (valide == 0){
-            if (lireChiffres("\nVoulez-vous consulter un autre accident ?\n1. Oui\n2. Non\nVotre choix : ",
-                             choix, sizeof(choix), 1) == 1){
-                if (strcmp(choix, "1") == 0){
-                    continuer = 1;
-                    valide = 1;
-                }
-                else if (strcmp(choix, "2") == 0){
-                    continuer = 0;
-                    valide = 1;
-                }
-                else{
-                    printf("Veuillez saisir 1 ou 2.\n");
-                }
+        do {
+
+            printf("\nVoulez-vous consulter un autre accident ?\n");
+
+            printf("1. Oui\n");
+
+            printf("2. Non\n");
+
+            printf("Votre choix : ");
+
+            scanf("%d", &choix);
+
+            if (choix != 1 && choix != 2) {
+
+                printf("Veuillez saisir 1 ou 2.\n");
+
             }
+
+        } while (choix != 1 && choix != 2);
+
+    if (choix == 1) {
+
+    continuer = 1;
+
+    }
+
+    else {
+
+    continuer = 0;
         }
     }
 }
