@@ -252,10 +252,8 @@ void afficher_pyramide_age_par_genre(liste *l) {                             //p
     }
 
     // PYRAMIDE DES HOMMES
-    printf("\n========================================\n");
-    printf("          PYRAMIDE DES HOMMES\n");
-    printf("========================================\n");
-    printf("Total hommes : %d\n\n", total_homme);
+  printf("\n========== PYRAMIDE DES HOMMES ==========\n");
+    printf("Total de victimes hommes : %d\n\n", total_homme);
 
     if (total_homme == 0) {
         printf("Aucun homme dans les donnees.\n");
@@ -284,10 +282,8 @@ if (courant->homme > 0){
     }
 
     // PYRAMIDE DES FEMMES
-    printf("\n========================================\n");
-    printf("          PYRAMIDE DES FEMMES\n");
-    printf("========================================\n");
-    printf("Total femmes : %d\n\n", total_femme);
+   printf("\n========== PYRAMIDE DES FEMMES ==========\n");
+    printf("Total de victimes femmes : %d\n\n", total_femme);
 
     if (total_femme == 0) {
         printf("Aucune femme dans les donnees.\n");
@@ -316,10 +312,8 @@ if (courant->femme > 0){
     }
 
     // PYRAMIDE DU GENRE INCONNU
-    printf("\n========================================\n");
-    printf("          PYRAMIDE GENRE INCONNU\n");
-    printf("========================================\n");
-    printf("Total genre inconnu : %d\n\n", total_inconnu);
+  printf("\n========== PYRAMIDE GENRE INCONNU ==========\n");
+    printf("Total de victimes de genre inconnu : %d\n\n", total_inconnu);
 
     if (total_inconnu == 0) {
         printf("Aucun genre inconnu dans les donnees.\n");
@@ -382,10 +376,8 @@ void afficher_pyramide_par_type(liste *l){                                   //p
     }
 
     // PYRAMIDE DES CONDUCTEURS
-    printf("\n========================================\n");
-    printf("          PYRAMIDE DES CONDUCTEURS\n");
-    printf("========================================\n");
-    printf("Total conducteurs : %d\n\n", total_conducteurs);
+printf("\n========== PYRAMIDE DES CONDUCTEURS ==========\n");
+    printf("Total de victimes conducteurs : %d\n\n", total_conducteurs);
 
     if (total_conducteurs == 0) {
         printf("Aucun conducteur dans les donnees.\n");
@@ -414,10 +406,8 @@ if (courant->conducteurs > 0){
 }
 
     // PYRAMIDE DES PASSAGERS
-    printf("\n========================================\n");
-    printf("          PYRAMIDE DES PASSAGERS\n");
-    printf("========================================\n");
-    printf("Total passagers : %d\n\n", total_passagers);
+printf("\n========== PYRAMIDE DES PASSAGERS ==========\n");
+    printf("Total de victimes passagers : %d\n\n", total_passagers);
 
     if (total_passagers == 0) {
         printf("Aucun passager dans les donnees.\n");
@@ -446,10 +436,8 @@ if(courant->passagers > 0){
     }
 
     // PYRAMIDE DES PIETONS
-    printf("\n========================================\n");
-    printf("          PYRAMIDE DES PIETONS\n");
-    printf("========================================\n");
-    printf("Total pietons : %d\n\n", total_pietons);
+printf("\n========== PYRAMIDE DES PIETONS ==========\n");
+    printf("Total de victimes pietons : %d\n\n", total_pietons);
 
     if (total_pietons == 0) {
         printf("Aucun pieton dans les donnees.\n");
@@ -478,10 +466,8 @@ if (courant->pietons > 0){
     }
 
     // PYRAMIDE DES TYPES INCONNUS
-    printf("\n========================================\n");
-    printf("          PYRAMIDE TYPES INCONNUS\n");
-    printf("========================================\n");
-    printf("Total types inconnus : %d\n\n", total_inconnu);
+printf("\n========== PYRAMIDE DES TYPES INCONNUS ==========\n");
+    printf("Total de victimes de types inconnus : %d\n\n", total_inconnu);
 
     if (total_inconnu == 0) {
         printf("Aucun type inconnu dans les donnees.\n");
@@ -565,12 +551,12 @@ void afficher_pyramide_categorie(liste *l, int categorie) {
     // Affichage du titre
     switch (categorie) {
 
-        case 1: printf("\nPYRAMIDE DES HOMMES\n"); break;
-        case 2: printf("\nPYRAMIDE DES FEMMES\n"); break;
-        case 3: printf("\nPYRAMIDE DU GENRE INCONNU\n"); break;
-        case 4: printf("\nPYRAMIDE DES CONDUCTEURS\n"); break;
-        case 5: printf("\nPYRAMIDE DES PASSAGERS\n"); break;
-        case 6: printf("\nPYRAMIDE DES PIETONS\n"); break;
+        case 1: printf("\n========== PYRAMIDE DES HOMMES ==========\n"); break;
+        case 2: printf("\n========== PYRAMIDE DES FEMMES ==========\n"); break;
+        case 3: printf("\n========== PYRAMIDE DES GENRES INCONNUS ==========\n"); break;
+        case 4: printf("\n========== PYRAMIDE DES CONDUCTEURS ==========\n"); break;
+        case 5: printf("\n========== PYRAMIDE DES PASSAGERS ==========\n"); break;
+        case 6: printf("\n========== PYRAMIDE DES PIETONS ==========\n"); break;
     }
 
     printf("Total : %d\n\n", total);
