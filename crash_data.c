@@ -318,18 +318,27 @@ int lireChiffres(char *message, char *chaine, int taille, int max){
     if (strchr(chaine, '\n') == NULL){
         int c;
         while ((c = getchar()) != '\n' && c != EOF);
+        printf("saisie trop longue \n");
         return 0;
     }
 
-    chaine[strcspn(chaine, "\n")] = '\0';
+    chaine[strcspn(chaine, "\n")] = '\0';   //supp le retour a la ligne 
+
     int longueur = strlen(chaine);
-    if (longueur == 0 || longueur > max){
+
+    if (longueur == 0 ){        //verifie si saisie vide 
+        printf("vous devez saisir une valeur \n");
         return 0;
     }
+    if (longueur > max){
+        printf("nombre de chiffre trop imporantant \n");
+        return 0;
+    }
+    /* verif qu'il n'y a que des chiffres */
     for (int i = 0; i < longueur; i++) {
 
         if (chaine[i] < '0' || chaine[i] > '9'){
-
+            printf("veuillez ne saisir que des chiffres \n");
             return 0;
         }
     }
@@ -375,8 +384,8 @@ void afficherAccident(noeud *a){
 
 void consulterAccident(noeud *arbre){
 
-    char annee[5];
-    char crash_id[9];
+    char annee[6];
+    char crash_id[10];
     char cle[13];
 
     printf("\n===== CONSULTER UN ACCIDENT =====\n");
