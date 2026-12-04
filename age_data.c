@@ -355,7 +355,7 @@ if (courant->genre_inconnu > 0){
 
 
 
-void afficher_pyaramide_par_type(liste *l){                                   //procédure permettant d'afficher la pyramide des ages par type d'usagers
+void afficher_pyramide_par_type(liste *l){                                   //procédure permettant d'afficher la pyramide des ages par type d'usagers
  if (l == NULL || l->premier == NULL) {
         printf("La liste est vide.\n");
         return;
@@ -641,5 +641,5 @@ afficher_pyramide_age_par_genre(l);
 
     // Affichage des statistiques
    else{
-    afficher_pyramide_age(&ma_liste);
+    afficher_pyramide_age(l);
 }
