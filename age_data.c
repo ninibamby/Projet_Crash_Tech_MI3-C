@@ -637,9 +637,11 @@ afficher_pyramide_par_type(l);
    }
    else if (b==4){
 afficher_pyramide_age_par_genre(l);
-   }    
+   }
+   }
 
     // Affichage des statistiques
    else{
     afficher_pyramide_age(l);
+}
 }
