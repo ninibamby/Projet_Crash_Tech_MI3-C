@@ -347,38 +347,84 @@ int lireChiffres(char *message, char *chaine, int taille, int max){
 
 }
 
+char *texteGenre(int genre) {
+    switch (genre) {
+        case 1: return "Masculin";
+        case 2: return "Feminin";
+        default: return "Non renseigne";
+    }
+}
+
+char *texteGravite(int gravite) {
+    switch (gravite) {
+        case 1: return "Indemne";
+        case 2: return "Tue";
+        case 3: return "Blesse grave";
+        case 4: return "Blesse leger";
+        default: return "Inconnue";
+    }
+}
+
+char *texteTypeUsager(int type) {
+    switch (type) {
+        case 1: return "Conducteur";
+        case 2: return "Passager";
+        case 3: return "Pieton";
+        default: return "Inconnu";
+    }
+}
+
+char *textePurpose(int purpose) {
+    switch (purpose) {
+        case -1:
+        case 0: return "Non renseigne";
+        case 1: return "Domicile - travail";
+        case 2: return "Domicile - ecole";
+        case 3: return "Courses";
+        case 4: return "Deplacement professionnel";
+        case 5: return "Loisirs";
+        default:
+            if (purpose >= 6) return "Autres";
+            return "Inconnu";
+    }
+}
 
 void afficherAccident(noeud *a){
 
     if (a == NULL) {
-        printf("Accident introuvable.\n");
+        printf("\nAccident introuvable.\n");
         return;
     }
-    printf("\n========== ACCIDENT ==========\n");
-    printf("Cle de l'accident : %s\n", a->cle);
+    printf("\n");
+    printf("============================================\n");
+    printf("             FICHE ACCIDENT\n");
+    printf("============================================\n");
+    printf("Identifiant : %s\n", a->cle);
     voiture *v = a->voitures;
     int numero_voiture = 1;
 
     while (v != NULL) {
-        printf("\n--- Voiture %d ---\n", numero_voiture);
-        printf("Identifiant : %s\n", v->id);
-        printf("Type d'utilisation : %d\n", v->purpose);
+        printf("\n--------------------------------------------\n");
+        printf(" VEHICULE %d\n", numero_voiture);
+        printf("--------------------------------------------\n");
+        printf("clée accident : %s\n", v->id);
+        printf("Utilisation : %s\n", textePurpose(v->purpose));
         victime *vic = v->victimes;
         int numero_victime = 1;
 
         while (vic != NULL) {
-            printf("\n  Victime %d :\n", numero_victime);
-            printf("  Age : %d ans\n", vic->age);
-            printf("  Genre : %d\n", vic->genre);
-            printf("  Gravite : %d\n", vic->gravite);
-            printf("  Type d'usager : %d\n", vic->type);
+            printf("\n  Victime %d\n", numero_victime);
+            printf("  Age        : %d ans\n", vic->age);
+            printf("  Genre      : %s\n", texteGenre(vic->genre));
+            printf("  Gravite    : %s\n", texteGravite(vic->gravite));
+            printf("  Usager     : %s\n", texteTypeUsager(vic->type));
             vic = vic->suivant;
             numero_victime++;
         }
         v = v->suivant;
         numero_voiture++;
     }
-    printf("\n==============================\n");
+    printf("\n============================================\n");
 }
 
 
@@ -394,51 +440,80 @@ void consulterAccident(noeud *arbre){
         printf("Aucun accident dans la base.\n");
         return;
     }
+    int continuer = 1; 
 
-    // Demander l'année 
+    while(continuer == 1){
 
-    if (!lireChiffres("Annee : ", annee, sizeof(annee), 4)){
+    int valide =0;
 
-        return;
+    while(valide==0){
+
+            if (lireChiffres("Annee : ", annee, sizeof(annee), 4) == 1){
+                if (strlen(annee) == 4){
+                    valide = 1;
+                }
+                else{
+                   printf("L'annee doit contenir 4 chiffres.\n");
+                }
+            }
+        }
+
+        // Demander le Crash ID
+
+        valide = 0;
+
+        while (valide == 0){
+            if (lireChiffres("Crash ID : ", crash_id, sizeof(crash_id), 8) == 1){
+                valide = 1;
+            }
+        }
+
+        // Construire la cle
+
+        int longueur = strlen(crash_id);
+
+        strcpy(cle, annee);
+
+        for (int i = 0; i < 8 - longueur; i++){
+            strcat(cle, "0");
+        }
+
+        strcat(cle, crash_id);
+
+        printf("Cle recherchee : %s\n", cle);
+
+        // Rechercher dans l'AVL
+
+        noeud *accident = rechercheAVL(arbre, cle);
+        if (accident == NULL){
+            printf("Aucun accident trouve.\n");
+        }
+        else{
+            printf("Accident trouve !\n");
+            afficherAccident(accident);
+        }
+
+        // Demander si on continue
+
+        valide = 0;
+
+        while (valide == 0){
+            if (lireChiffres("\nVoulez-vous consulter un autre accident ?\n1. Oui\n2. Non\nVotre choix : ",
+                             choix, sizeof(choix), 1) == 1){
+                if (strcmp(choix, "1") == 0){
+                    continuer = 1;
+                    valide = 1;
+                }
+                else if (strcmp(choix, "2") == 0){
+                    continuer = 0;
+                    valide = 1;
+                }
+                else{
+                    printf("Veuillez saisir 1 ou 2.\n");
+                }
+            }
+        }
     }
-    if (strlen(annee) != 4){
-        printf("L'annee doit contenir 4 chiffres.\n");
-
-        return;
-    }
-
-    /* Demander le Crash ID */
-
-    if (!lireChiffres("Crash ID : ", crash_id,sizeof(crash_id), 8)){
-
-        return;
-    }
-
-    /* Construire la clé avec des zeros devant le Crash ID */
-
-    int longueur = strlen(crash_id);
-    strcpy(cle, annee);
-    for (int i = 0; i < 8 - longueur; i++){
-
-        strcat(cle, "0");
-    }
-    strcat(cle, crash_id);
-
-    printf("Cle recherchee : %s\n", cle);
-
-    /* Rechercher dans l'AVL */
-
-    noeud *accident = rechercheAVL(arbre, cle);
-
-    if (accident == NULL){
-        printf("Aucun accident trouve.\n");
-        return;
-    }
-
-    printf("Accident trouve !\n");
-
-    afficherAccident(accident);
-
 }
 
 
