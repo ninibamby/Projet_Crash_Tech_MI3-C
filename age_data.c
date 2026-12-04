@@ -610,4 +610,36 @@ if (nombre>0){
     printf("\n====================================\n");
 }
 
+void choisir_pyramide(){
+  int a, b;
+printf("voulez vous afficher par : 1.type 2.genre 3.tout\n");
+    scanf("%d", &a);
+    
 
+
+
+
+if (a==1){ printf("voulez vous 1.conducteurs 2.passagers 3.piétons 4.tous les types\n");
+    scanf("%d", &b);
+    b+=3;
+   if(b<7){
+   afficher_pyramide_categorie(l, b);
+   }
+   else if (b==7){
+afficher_pyramide_par_type(l);
+   }
+             }
+   else if(a==2){
+  printf("voulez vous 1.hommes 2. femmes 3.genre_inconnu 4.Tous les genres \n");
+   scanf("%d", &b);
+    if(b<4){
+   afficher_pyramide_categorie(l, b);
+   }
+   else if (b==4){
+afficher_pyramide_age_par_genre(l);
+   }    
+
+    // Affichage des statistiques
+   else{
+    afficher_pyramide_age(&ma_liste);
+}
