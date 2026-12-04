@@ -2,6 +2,20 @@
 #include<stdlib.h>
 #include"cvs.h"
 
+ void liberer_liste(liste *l) {
+if (l == NULL) {
+        return;
+}
+ stat_age *courant = l->premier;
+ while (courant != NULL) {
+        stat_age *temp = courant;
+        courant = courant->suivant;
+        free(temp);
+    }
+    l->premier = NULL;
+    l->dernier = NULL;
+ } 
+  
 stat_age *creerchainon(int a){                                      // fonction permettant de creer un chainon contenant un age 
 stat_age *nouveau = malloc(sizeof(stat_age));                     
 if(nouveau == NULL){
@@ -9,7 +23,8 @@ printf("erreur");
   exit(1);
 }
 nouveau->age = a;
-nouveau->homme = 0;                                                 //initialisation des champs a 0
+nouveau->homme = 0;     
+nouveau->type_inconnu = 0;                                            //initialisation des champs a 0
 nouveau->femme = 0;
 nouveau->genre_inconnu = 0;
 nouveau->conducteurs = 0;
@@ -19,13 +34,13 @@ nouveau->suivant = NULL;
 return nouveau;
 }
 
-liste initialiserliste(liste l){                                   // fonction permettant d'initialiser une liste
+void initialiserliste(liste *l){                                   // fonction permettant d'initialiser une liste
 if(l==NULL){
-  return NULL;
+  return ;
 }
   l->premier = NULL;
 l->dernier = NULL;
-  return l;
+
 }
 
 void ajouter_sats(stat_age *a, int genre, int type_usager){         //procédure permettant d'incrémenter des statistiques à un chainon contenant un age
@@ -62,11 +77,10 @@ switch(type_usager){
   break;
 
   default : 
-    a->type_inconuu++;
+    a->type_inconnu++;
   break;
 }
 }
-
 
 
 void ajouter_age(int age, liste *l){                                //procédure permettant d'ajouter un age a la liste triée dans l'ordre croissant
@@ -87,27 +101,19 @@ void ajouter_age(int age, liste *l){                                //procédure
         return;
     }
 
-  
-    stat_age *nouveau = creerchainon(age);
-
-  
-  if (precedent == NULL) {
+  stat_age *nouveau = creerchainon(age);
+ if (precedent == NULL) {
         nouveau->suivant = l->premier;
         l->premier = nouveau;
     }
-
-
-  else {
-        nouveau->suivant = courant;
-        precedent->suivant = nouveau;
+else {
+  nouveau->suivant = courant;
+  precedent->suivant = nouveau;
     }
-
-   
-  if (nouveau->suivant == NULL) {
+if (nouveau->suivant == NULL) {
         l->dernier = nouveau;
     }
 }
-
 
 
 int rechercher_age(int age, liste *l){                            // fonction permettant de retourner l'emplacement d'un age dans la liste
@@ -123,7 +129,7 @@ return n;
 courant = courant->suivant;
 n++;
 }
-reutrn -1;
+return -1;
 }
 
 
@@ -135,18 +141,15 @@ void age_data(FILE *f, liste *l) {
 
         if (data->birth_year >= 0 && data->birth_year <= 120) {
         
-          
           if (rechercher_age(data->birth_year, l) == -1) {
               ajouter_age(data->birth_year, l);
             }
 
             stat_age *courant = l->premier;
-
+        
             while (courant != NULL && courant->age != data->birth_year) {
                 courant = courant->suivant;
             }
-
-           
             if (courant != NULL) {
                 ajouter_sats(courant, data->gender, data->user_type);
             }
@@ -223,8 +226,9 @@ void afficher_pyramide_age(liste *l) {                                 //procéd
 
 
 
+void afficher_pyramide_age_par_genre(liste *l) {                             //procédure permettant d'afficher la pyramide des ages par genre
 
-void afficher_pyramide_par_genre(liste *l) {
+
 
     if (l == NULL || l->premier == NULL) {
         printf("La liste est vide.\n");
@@ -260,7 +264,7 @@ void afficher_pyramide_par_genre(liste *l) {
         courant = l->premier;
 
         while (courant != NULL) {
-
+if (courant->homme > 0){
             float pourcentage =
                 courant->homme * 100.0 / total_homme;
 
@@ -274,7 +278,7 @@ void afficher_pyramide_par_genre(liste *l) {
             }
 
             printf("\n");
-
+}
             courant = courant->suivant;
         }
     }
@@ -292,7 +296,7 @@ void afficher_pyramide_par_genre(liste *l) {
         courant = l->premier;
 
         while (courant != NULL) {
-
+if (courant->femme > 0){
             float pourcentage =
                 courant->femme * 100.0 / total_femme;
 
@@ -306,7 +310,7 @@ void afficher_pyramide_par_genre(liste *l) {
             }
 
             printf("\n");
-
+}
             courant = courant->suivant;
         }
     }
@@ -324,7 +328,7 @@ void afficher_pyramide_par_genre(liste *l) {
         courant = l->premier;
 
         while (courant != NULL) {
-
+if (courant->genre_inconnu > 0){
             float pourcentage =
                 courant->genre_inconnu * 100.0 / total_inconnu;
 
@@ -338,7 +342,7 @@ void afficher_pyramide_par_genre(liste *l) {
             }
 
             printf("\n");
-
+}
             courant = courant->suivant;
         }
     }
@@ -347,53 +351,263 @@ void afficher_pyramide_par_genre(liste *l) {
 }
 
 
+
+
+
+
 void afficher_pyaramide_par_type(liste *l){                                   //procédure permettant d'afficher la pyramide des ages par type d'usagers
-  if (l == NULL || l->premier == NULL) {
+ if (l == NULL || l->premier == NULL) {
         printf("La liste est vide.\n");
         return;
     }
 
-  sata_age *courant = l->premier;
+    stat_age *courant;
 
-    printf("\n========== PYRAMIDE DES AGES PAR TYPE ==========\n");
+    int total_conducteurs = 0;
+    int total_passagers = 0;
+    int total_pietons = 0;
+    int total_inconnu = 0;
 
-    if (total_type > 0) {
+    // Calcul des totaux pour chaque type
+    courant = l->premier;
+
+    while (courant != NULL) {
+
+        total_conducteurs += courant->conducteurs;
+        total_passagers += courant->passagers;
+        total_pietons += courant->pietons;
+        total_inconnu += courant->type_inconnu;
+
+        courant = courant->suivant;
+    }
+
+    // PYRAMIDE DES CONDUCTEURS
+    printf("\n========================================\n");
+    printf("          PYRAMIDE DES CONDUCTEURS\n");
+    printf("========================================\n");
+    printf("Total conducteurs : %d\n\n", total_conducteurs);
+
+    if (total_conducteurs == 0) {
+        printf("Aucun conducteur dans les donnees.\n");
+    }
+    else {
+        courant = l->premier;
 
         while (courant != NULL) {
+if (courant->conducteurs > 0){
+            float pourcentage = courant->conducteurs * 100.0 / total_conducteurs;
 
-            printf("\nAge : %d ans\n", courant->age);
+            printf("%3d ans | %6.2f%% | ",
+                   courant->age, pourcentage);
 
-            printf("Conducteurs : %.2f%% ",
-                courant->conducteurs * 100.0 / total_type);
+            int nb_etoiles = (int)(pourcentage * 2);
 
-            int i;
-            for (i = 0; i < courant->conducteurs * 100 / total_type; i++) {
-                printf("*");
-            }
-
-            printf("\nPassagers : %.2f%% ",
-                courant->passagers * 100.0 / total_type);
-
-            for (i = 0; i < courant->passagers * 100 / total_type; i++) {
-                printf("*");
-            }
-
-            printf("\nPietons : %.2f%% ",
-                courant->pietons * 100.0 / total_type);
-
-            for (i = 0; i < courant->pietons * 100 / total_type; i++) {
+            for (int i = 0; i < nb_etoiles; i++) {
                 printf("*");
             }
 
             printf("\n");
+}
+            courant = courant->suivant;
+        
+}
+}
 
+    // PYRAMIDE DES PASSAGERS
+    printf("\n========================================\n");
+    printf("          PYRAMIDE DES PASSAGERS\n");
+    printf("========================================\n");
+    printf("Total passagers : %d\n\n", total_passagers);
+
+    if (total_passagers == 0) {
+        printf("Aucun passager dans les donnees.\n");
+    }
+    else {
+        courant = l->premier;
+
+        while (courant != NULL) {
+if(courant->passagers > 0){
+            float pourcentage =
+                courant->passagers * 100.0 / total_passagers;
+
+            printf("%3d ans | %6.2f%% | ",
+                   courant->age, pourcentage);
+
+            int nb_etoiles = (int)(pourcentage * 2);
+
+            for (int i = 0; i < nb_etoiles; i++) {
+                printf("*");
+            }
+
+            printf("\n");
+}
             courant = courant->suivant;
         }
     }
 
-    printf("\n===============================================\n");
+    // PYRAMIDE DES PIETONS
+    printf("\n========================================\n");
+    printf("          PYRAMIDE DES PIETONS\n");
+    printf("========================================\n");
+    printf("Total pietons : %d\n\n", total_pietons);
+
+    if (total_pietons == 0) {
+        printf("Aucun pieton dans les donnees.\n");
+    }
+    else {
+        courant = l->premier;
+
+        while (courant != NULL) {
+if (courant->pietons > 0){
+            
+  float pourcentage = courant->pietons * 100.0 / total_pietons;
+
+            printf("%3d ans | %6.2f%% | ",
+                   courant->age, pourcentage);
+
+            int nb_etoiles = (int)(pourcentage * 2);
+
+            for (int i = 0; i < nb_etoiles; i++) {
+                printf("*");
+            }
+
+            printf("\n");
+}
+            courant = courant->suivant;
+        }
+    }
+
+    // PYRAMIDE DES TYPES INCONNUS
+    printf("\n========================================\n");
+    printf("          PYRAMIDE TYPES INCONNUS\n");
+    printf("========================================\n");
+    printf("Total types inconnus : %d\n\n", total_inconnu);
+
+    if (total_inconnu == 0) {
+        printf("Aucun type inconnu dans les donnees.\n");
+    }
+    else {
+        courant = l->premier;
+
+        while (courant != NULL) {
+if (courant->type_inconnu > 0){
+            float pourcentage =
+                courant->type_inconnu * 100.0 / total_inconnu;
+
+            printf("%3d ans | %6.2f%% | ",
+                   courant->age, pourcentage);
+
+            int nb_etoiles = (int)(pourcentage * 2);
+
+            for (int i = 0; i < nb_etoiles; i++) {
+                printf("*");
+            }
+
+            printf("\n");
+}
+            courant = courant->suivant;
+        }
+    }
+
+    printf("\n========================================\n");
 }
 
 
+void afficher_pyramide_categorie(liste *l, int categorie) {
+
+    if (l == NULL || l->premier == NULL) {
+        printf("La liste est vide.\n");
+        return;
+    }
+
+    stat_age *courant = l->premier;
+
+    int total = 0;
+
+    // Calcul du total de la categorie
+    while (courant != NULL) {
+
+        switch (categorie) {
+
+            case 1:
+                total += courant->homme;
+                break;
+
+            case 2:
+                total += courant->femme;
+                break;
+
+            case 3:
+                total += courant->genre_inconnu;
+                break;
+
+            case 4:
+                total += courant->conducteurs;
+                break;
+
+            case 5:
+                total += courant->passagers;
+                break;
+
+            case 6:
+                total += courant->pietons;
+                break;
+        }
+
+        courant = courant->suivant;
+    }
+
+    if (total == 0) {
+        printf("Aucune donnee pour cette categorie.\n");
+        return;
+    }
+
+    // Affichage du titre
+    switch (categorie) {
+
+        case 1: printf("\nPYRAMIDE DES HOMMES\n"); break;
+        case 2: printf("\nPYRAMIDE DES FEMMES\n"); break;
+        case 3: printf("\nPYRAMIDE DU GENRE INCONNU\n"); break;
+        case 4: printf("\nPYRAMIDE DES CONDUCTEURS\n"); break;
+        case 5: printf("\nPYRAMIDE DES PASSAGERS\n"); break;
+        case 6: printf("\nPYRAMIDE DES PIETONS\n"); break;
+    }
+
+    printf("Total : %d\n\n", total);
+
+    courant = l->premier;
+
+    while (courant != NULL) {
+
+        int nombre = 0;
+
+        switch (categorie) {
+
+            case 1: nombre = courant->homme; break;
+            case 2: nombre = courant->femme; break;
+            case 3: nombre = courant->genre_inconnu; break;
+            case 4: nombre = courant->conducteurs; break;
+            case 5: nombre = courant->passagers; break;
+            case 6: nombre = courant->pietons; break;
+        }
+if (nombre>0){
+        float pourcentage = nombre * 100.0 / total;
+
+        printf("%3d ans | %6.2f%% | ",
+               courant->age, pourcentage);
+
+        int nb_etoiles = (int)(pourcentage * 2);
+
+        for (int i = 0; i < nb_etoiles; i++) {
+            printf("*");
+        }
+
+        printf("\n");
+}
+        courant = courant->suivant;
+    }
+
+    printf("\n====================================\n");
+}
 
 
