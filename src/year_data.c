@@ -2,6 +2,13 @@
 #include<stdlib.h>
 #include<string.h>
 #define MAX 20
+#define BLEU    "\033[1;34m"
+#define CYAN    "\033[1;36m"
+#define VERT    "\033[1;32m"
+#define ROUGE   "\033[1;31m"
+#define JAUNE   "\033[1;33m"
+#define RESET   "\033[0m"
+
 
 typedef struct stats_annee{
   int nb_accident;
@@ -77,7 +84,8 @@ strcpy(dernierid, data->collision_id);
 }
 
 
-
+void afficher(stats_annee tab[MAX], int annee){
+  
 
 
 
