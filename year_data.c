@@ -1,6 +1,6 @@
 #include<stdio.h>
 #include<stdlib.h>
-#define MAX 19
+#define MAX 20
 
 typedef struct stats_annee{
   int nb_accident;
