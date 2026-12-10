@@ -610,7 +610,7 @@ if (nombre>0){
     printf("\n====================================\n");
 }
 
-void choisir_pyramide(){
+void choisir_pyramide(liste *l){
   int a=0;
   int b=0;
 printf("voulez vous afficher par : 1.type 2.genre 3.tout\n");

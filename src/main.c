@@ -1,40 +1,91 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-noeud *insertionAVL(noeud *a, char *cle, voiture *v, int *h) {
+#include "csv.h"
+#include "age_data.h"
+#include "year_data.h"
+#include "crash_data.h"
 
-    if (a == NULL) {
-        *h = 1;
-        a = creenoeud(cle);
-        a->voitures = v;
-        return a;
+
+int main(int argc, char *argv[])
+{
+    FILE *f;
+
+    /* Verification des arguments */
+    if (argc != 3)
+    {
+        printf("Utilisation : ./crashTech <MODE> <fichier.csv>\n");
+        printf("Modes disponibles : YEAR_DATA, AGE_DATA, CRASH_DATA\n");
+        return 1;
     }
 
-    int comparaison = strcmp(cle, a->cle);
+    /* Ouverture du fichier CSV */
+    f = fopen(argv[2], "r");
 
-    if (comparaison < 0) {
-        a->gauche = insertionAVL(a->gauche, cle, v, h);
-        *h = -*h;
-    }
-    else if (comparaison > 0) {
-        a->droite = insertionAVL(a->droite, cle, v, h);
-    }
-    else {
-        *h = 0;
-        return a;
+    if (f == NULL)
+    {
+        printf("Erreur : impossible d'ouvrir le fichier %s\n", argv[2]);
+        return 1;
     }
 
-    if (*h != 0) {
 
-        a->equilibre = a->equilibre + *h;
+    /* MODE YEAR_DATA */
+    if (strcmp(argv[1], "YEAR_DATA") == 0)
+    {
+        stats_annee tab[MAX];
 
-        a = equilibrageAVL(a);
+        initialiser_tableau(tab);
 
-        if (a->equilibre == 0) {
-            *h = 0;
-        }
-        else {
-            *h = 1;
-        }
+        annee_data(f, tab);
+
+        fclose(f);
+
+        menu_year(tab);
     }
 
-    return a;
+
+    /* MODE AGE_DATA */
+    else if (strcmp(argv[1], "AGE_DATA") == 0)
+    {
+        liste l;
+
+        initialiserliste(&l);
+
+        age_data(f, &l);
+
+        fclose(f);
+
+        choisir_pyramide(&l);
+
+        liberer_liste(&l);
+    }
+
+
+    /* MODE CRASH_DATA */
+    else if (strcmp(argv[1], "CRASH_DATA") == 0)
+    {
+        noeud *arbre;
+
+        arbre = crash_data(f);
+
+        fclose(f);
+
+        consulterAccident(arbre);
+
+        libererAVL(arbre);
+    }
+
+
+    /* MODE INCONNU */
+    else
+    {
+        printf("Erreur : mode inconnu '%s'\n", argv[1]);
+        printf("Modes disponibles : YEAR_DATA, AGE_DATA, CRASH_DATA\n");
+
+        fclose(f);
+        return 1;
+    }
+
+    return 0;
 }
