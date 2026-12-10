@@ -19,8 +19,18 @@ for (int i = 0; i<MAX; i++){
   tab[i].nb_indemne = 0;
 }
 
+void ajoutertab(stats_annee tab[a], int severity){
+switch case(severity) :
+case 1 :
 
-  void annee_data(FILE *f, stats_annee tab[MAX]) {
+
+
+
+
+
+
+
+void annee_data(FILE *f, stats_annee tab[MAX]) {
 
     CsvData *data;
 
