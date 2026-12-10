@@ -4,6 +4,29 @@
 #include <stdio.h>
 #include "csv.h"
 
+
+// Structure d'un maillon contenant les statistiques d'un âge
+
+typedef struct stat_age {
+    int age;
+    int homme;
+    int femme;
+    int genre_inconnu;
+    int conducteurs;
+    int passagers;
+    int pietons;
+    int type_inconnu;
+    struct stat_age *suivant;
+} stat_age;
+
+// Structure de la liste chaînée
+
+typedef struct liste {
+    stat_age *premier;
+    stat_age *dernier;
+} liste;
+
+
 /* fct utile */
 
 void liberer_liste(liste *l);
