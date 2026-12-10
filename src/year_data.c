@@ -86,7 +86,7 @@ strcpy(dernierid, data->collision_id);
 
 void afficher_stats(stats_annee tab[MAX], int annee) {
 
-    int indice = annee;
+    int indice = annee - 2005;
 
     printf("\n");
     printf(BLEU "================================================\n" RESET);
@@ -118,7 +118,7 @@ void afficher_stats(stats_annee tab[MAX], int annee) {
 
 
 void menu_year(stats_annee tab[MAX]) {
-
+    int annee;
     int choix;
     int continuer = 1;
 
@@ -145,7 +145,7 @@ void menu_year(stats_annee tab[MAX]) {
         switch (choix) {
 
             case 1: {
-                int annee;
+                
 
                 printf("\n");
                 printf(CYAN "Entrez une annee entre 2005 et 2024 : " RESET);
