@@ -10,8 +10,8 @@ typedef struct stats_annee{
   int nb_indemne;
 }stats_annee;
 
-void initialiser_tableau(stats_anne tab[MAX]){
-for (int i = 0; i<=MAX; i++){
+void initialiser_tableau(stats_annee tab[MAX]){
+for (int i = 0; i<MAX; i++){
   tab[i].nb_accidents = 0;
   tab[i].nb_mort = 0;
   tab[i].nb_blesses_grave = 0;
