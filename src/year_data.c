@@ -20,6 +20,20 @@ for (int i = 0; i<MAX; i++){
 }
 
 
+  void annee_data(FILE *f, tab[i]) {
+
+    CsvData *data;
+
+    while ((data = recup_data(f)) != NULL) {
+
+      switch case (data->year){
+case 2005 : 
+  ajoutertab(tab[0]);
+  break;
+case 2006 : 
+  
+
+
 
 
 
