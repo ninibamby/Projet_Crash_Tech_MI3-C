@@ -21,7 +21,14 @@ for (int i = 0; i<MAX; i++){
 
 void ajoutertab(stats_annee tab[a], int severity){
 switch case(severity) :
-case 1 :
+case 1 : 
+  tab[a].nb_indemne++;
+  break;
+case 2 : 
+  tab[a].nb_mort++;
+  break;
+case 3 : 
+  tab[a].
 
 
 
