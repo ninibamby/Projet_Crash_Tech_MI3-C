@@ -37,27 +37,36 @@ case 3 :
 
 
 
-
 void annee_data(FILE *f, stats_annee tab[MAX]) {
 
     CsvData *data;
-char dernierid[20] = fgets(
-int derniere_anee = data->year
-    while ((data = recup_data(f)) != NULL) {
-int case = data->year-2005;
-      if (case<20 && case>0){
-ajoutertab(tab[case], data->sevirity);
-    }
-    if (strcmp(dernierid, collisionid) = 1 && data->year != derniere_annee){
-      tab[case].nb_aciddents++;
-    }
-    
-      
-      free(data);
-    }
-close(csv);
-  }
 
+    char dernierid[20] = "";
+    int derniere_annee = -1;
+
+    while ((data = recup_data(f)) != NULL) {
+
+        int indice = data->year - 2005;
+
+if (indice >= 0 && indice < MAX) {
+
+            ajoutertab(&tab[indice], data->severity);
+
+if (strcmp(dernierid, data->collision_id) != 0
+                || data->year != derniere_annee) {
+
+                tab[indice].nb_accident++;
+    }
+
+strcpy(dernierid, data->collision_id);
+ derniere_annee = data->year;
+   }
+
+  free(data);
+    }
+
+    close_csv(f);
+}
 
 
 
