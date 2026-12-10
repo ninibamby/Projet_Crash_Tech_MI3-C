@@ -27,8 +27,8 @@ struct noeud *gauche;
 struct noeud *droite;
 } noeud;
 
-MIN(int a,int b);
-MAX(int a,int b);
+int MIN(int a,int b);
+int MAX(int a,int b);
 
 /* Création */
 victime *creevictime(void);
@@ -47,7 +47,7 @@ noeud *rotationGauche(noeud *a);
 noeud *doubleRotationDroite(noeud *a);
 noeud *doubleRotationGauche(noeud *a);
 noeud *equilibrageAVL(noeud *a);
-noeud *insertionAVL(noeud *a, char *cle, voiture *v);
+noeud *insertionAVL(noeud *a, char *cle, voiture *v,int *h);
 
 /* Libération mémoire */
 void libererVoitures(voiture *v);
