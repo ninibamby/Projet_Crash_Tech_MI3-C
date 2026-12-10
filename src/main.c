@@ -33,7 +33,7 @@ int main(int argc, char *argv[])
     /* MODE YEAR_DATA */
     if (strcmp(argv[1], "YEAR_DATA") == 0)
     {
-        stats_annee tab[max];
+        stats_annee tab[maxe];
 
         initialiser_tableau(tab);
 

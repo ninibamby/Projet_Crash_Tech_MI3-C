@@ -5,8 +5,8 @@
 
 
 
-void initialiser_tableau(stats_annee tab[max]){
-for (int i = 0; i<MAX; i++){
+void initialiser_tableau(stats_annee tab[maxe]){
+for (int i = 0; i<maxe; i++){
   tab[i].nb_accident = 0;
   tab[i].nb_mort = 0;
   tab[i].nb_blesses_grave = 0;
@@ -41,7 +41,7 @@ default :
 
 
 
-void annee_data(FILE *f, stats_annee tab[max]) {
+void annee_data(FILE *f, stats_annee tab[maxe]) {
 
     CsvData *data;
 
@@ -52,7 +52,7 @@ void annee_data(FILE *f, stats_annee tab[max]) {
 
         int indice = data->year - 2005;
 
-if (indice >= 0 && indice < max) {
+if (indice >= 0 && indice < maxe) {
 
             ajoutertab(&tab[indice], data->severity);
 
@@ -73,7 +73,7 @@ strcpy(dernierid, data->collision_id);
 }
 
 
-void afficher_stats(stats_annee tab[max], int annee) {
+void afficher_stats(stats_annee tab[maxe], int annee) {
 
     int indice = annee - 2005;
 
@@ -106,7 +106,7 @@ void afficher_stats(stats_annee tab[max], int annee) {
 }
 
 
-void menu_year(stats_annee tab[max]) {
+void menu_year(stats_annee tab[maxe]) {
     int annee;
     int choix;
     int continuer = 1;
