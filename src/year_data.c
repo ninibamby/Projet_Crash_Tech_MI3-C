@@ -15,7 +15,8 @@ for (int i = 0; i<=MAX; i++){
   tab[i].nb_accidents = 0;
   tab[i].nb_mort = 0;
   tab[i].nb_blesses_grave = 0;
-  tab[i]
+  tab[i].nb_blesses_leger = 0;
+  tab[i].nb_indemne = 0;
 }
 
 
