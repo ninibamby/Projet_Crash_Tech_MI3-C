@@ -1,6 +1,7 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include"cvs.h"
+#include"age_data.h"
 
  void liberer_liste(liste *l) {
 if (l == NULL) {
