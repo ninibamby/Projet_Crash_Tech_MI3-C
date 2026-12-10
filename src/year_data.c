@@ -20,17 +20,25 @@ for (int i = 0; i<MAX; i++){
   tab[i].nb_indemne = 0;
 }
 
-void ajoutertab(stats_annee tab[a], int severity){
-switch case(severity) :
+void ajoutertab(stats_annee *tab, int severity){
+
+  switch (severity){
 case 1 : 
-  tab[a].nb_indemne++;
+  tab->nb_indemne++;
   break;
 case 2 : 
-  tab[a].nb_mort++;
+  tab->nb_mort++;
   break;
 case 3 : 
-  tab[a].
-
+  tab->nb_blesses_grave++;
+  break;
+case 4 :
+  tab->nb_blesses_leger++;
+  brerak;
+default : 
+  return;
+}
+}
 
 
 
