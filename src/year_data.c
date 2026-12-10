@@ -1,6 +1,6 @@
 #include<stdio.h>
 #include<stdlib.h>
-#include<string.g>
+#include<string.h>
 #define MAX 20
 
 typedef struct stats_annee{
