@@ -51,6 +51,21 @@ noeud *creenoeud(char *cle) {
 
 }
 
+int MIN(int a,int b){
+    if (a<b){
+        return a;
+    }
+    return b;
+}
+
+int MAX(int a,int b){
+    if (a>b){
+        return a;
+    }
+    return b;
+}
+
+
 voiture *rechercheVoiture(voiture *v, char *id) {
     if (id == NULL){
     return NULL;

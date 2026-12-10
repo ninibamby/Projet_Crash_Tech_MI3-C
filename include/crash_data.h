@@ -27,6 +27,9 @@ struct noeud *gauche;
 struct noeud *droite;
 } noeud;
 
+MIN(int a,int b);
+MAX(int a,int b);
+
 /* Création */
 victime *creevictime(void);
 voiture *creevoiture(void);
