@@ -28,7 +28,7 @@ for (int i = 0; i<MAX; i++){
 
       switch case (data->year){
 case 2005 : 
-  ajoutertab(tab[0]);
+  ajoutertab(tab[0], data->);
   break;
 case 2006 : 
   
