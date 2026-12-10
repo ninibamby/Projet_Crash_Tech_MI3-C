@@ -86,7 +86,7 @@ strcpy(dernierid, data->collision_id);
 
 void afficher_stats(stats_annee tab[MAX], int annee) {
 
-    int indice = annee - 2005;
+    int indice = annee;
 
     printf("\n");
     printf(BLEU "================================================\n" RESET);
