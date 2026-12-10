@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include "cvs.h"
 
-#define MAX 20
+#define max 20
 
 typedef struct stats_annee {
 int nb_accidents;
@@ -16,19 +16,19 @@ int nb_indemne;
 } stats_annee;
 
 /* Initialise le tableau des statistiques */
-void initialiser_tableau(stats_annee tab[MAX]);
+void initialiser_tableau(stats_annee tab[max]);
 
 /* Ajoute une personne selon sa gravite */
 void ajoutertab(stats_annee *tab, int severity);
 
 /* Recupere et comptabilise les donnees du CSV */
-void annee_data(FILE *f, stats_annee tab[MAX]);
+void annee_data(FILE *f, stats_annee tab[max]);
 
 /* Affiche les statistiques d’une annee */
-void afficher_stats(stats_annee tab[MAX], int annee);
+void afficher_stats(stats_annee tab[max], int annee);
 
 /* Menu de consultation des statistiques */
-void menu_year(stats_annee tab[MAX]);
+void menu_year(stats_annee tab[max]);
 
 #endif
 

@@ -3,7 +3,7 @@
 #include <string.h>
 
 
-#define MAX 20
+#define max 20
 #define BLEU    "\033[1;34m"
 #define CYAN    "\033[1;36m"
 #define VERT    "\033[1;32m"
@@ -20,7 +20,7 @@ typedef struct stats_annee{
   int nb_indemne;
 }stats_annee;
 
-void initialiser_tableau(stats_annee tab[MAX]){
+void initialiser_tableau(stats_annee tab[max]){
 for (int i = 0; i<MAX; i++){
   tab[i].nb_accident = 0;
   tab[i].nb_mort = 0;
@@ -56,7 +56,7 @@ default :
 
 
 
-void annee_data(FILE *f, stats_annee tab[MAX]) {
+void annee_data(FILE *f, stats_annee tab[max]) {
 
     CsvData *data;
 
@@ -67,7 +67,7 @@ void annee_data(FILE *f, stats_annee tab[MAX]) {
 
         int indice = data->year - 2005;
 
-if (indice >= 0 && indice < MAX) {
+if (indice >= 0 && indice < max) {
 
             ajoutertab(&tab[indice], data->severity);
 
@@ -88,7 +88,7 @@ strcpy(dernierid, data->collision_id);
 }
 
 
-void afficher_stats(stats_annee tab[MAX], int annee) {
+void afficher_stats(stats_annee tab[max], int annee) {
 
     int indice = annee - 2005;
 
@@ -121,7 +121,7 @@ void afficher_stats(stats_annee tab[MAX], int annee) {
 }
 
 
-void menu_year(stats_annee tab[MAX]) {
+void menu_year(stats_annee tab[max]) {
     int annee;
     int choix;
     int continuer = 1;
