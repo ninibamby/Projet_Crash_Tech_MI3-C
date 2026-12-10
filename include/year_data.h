@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include "cvs.h"
 
-#define max 20;
+#define max 20
 
 typedef struct stats_annee {
 int nb_accidents;
