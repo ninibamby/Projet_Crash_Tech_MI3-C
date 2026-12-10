@@ -17,11 +17,13 @@ if (l == NULL) {
  } 
   
 stat_age *creerchainon(int a){                                      // fonction permettant de creer un chainon contenant un age 
+
 stat_age *nouveau = malloc(sizeof(stat_age));                     
 if(nouveau == NULL){
 printf("erreur");
   exit(1);
 }
+
 nouveau->age = a;
 nouveau->homme = 0;     
 nouveau->type_inconnu = 0;                                            //initialisation des champs a 0
@@ -102,6 +104,9 @@ void ajouter_age(int age, liste *l){                                //procédure
     }
 
   stat_age *nouveau = creerchainon(age);
+  if (nouveau == NULL) {
+    return;
+}
  if (precedent == NULL) {
         nouveau->suivant = l->premier;
         l->premier = nouveau;
@@ -134,6 +139,10 @@ return -1;
 
 
 void age_data(FILE *f, liste *l) {
+
+    if (f == NULL || l == NULL) {
+        return;
+    }
 
     CsvData *data;
 
@@ -501,6 +510,11 @@ if (courant->type_inconnu > 0){
 
 void afficher_pyramide_categorie(liste *l, int categorie) {
 
+    if (categorie < 1 || categorie > 6) {
+    printf("Categorie invalide.\n");
+    return ;
+    }
+
     if (l == NULL || l->premier == NULL) {
         printf("La liste est vide.\n");
         return;
@@ -597,16 +611,47 @@ if (nombre>0){
 }
 
 void choisir_pyramide(){
-  int a, b;
+  int a=0;
+  int b=0;
 printf("voulez vous afficher par : 1.type 2.genre 3.tout\n");
-    scanf("%d", &a);
-    
+
+do {
+    if (scanf("%d", &a) != 1) {
+        printf("Mauvaise entree, recommencez.\n");
+        viderBuffer();
+        a = 0;
+        continue;
+    }
+
+    viderBuffer();
+
+    if (a < 1 || a > 3) {
+        printf("Mauvaise entree, recommencez.\n");
+    }
+} while (a < 1 || a > 3);
 
 
 
 
 if (a==1){ printf("voulez vous 1.conducteurs 2.passagers 3.piétons 4.tous les types\n");
-    scanf("%d", &b);
+    
+    
+    do {
+    if (scanf("%d", &b) != 1) {
+        printf("Mauvaise entree, recommencez.\n");
+        viderBuffer();
+        b = 0;
+        continue;
+    }
+
+    viderBuffer();
+
+    if (b < 1 || b > 4) {
+        printf("Mauvaise entree, recommencez.\n");
+    }
+} while (b < 1 || b > 4);
+
+
     b+=3;
    if(b<7){
    afficher_pyramide_categorie(l, b);
@@ -617,7 +662,22 @@ afficher_pyramide_par_type(l);
              }
    else if(a==2){
   printf("voulez vous 1.hommes 2. femmes 3.genre_inconnu 4.Tous les genres \n");
-   scanf("%d", &b);
+  
+    do {
+    if (scanf("%d", &b) != 1) {
+        printf("Mauvaise entree, recommencez.\n");
+        viderBuffer();
+        b = 0;
+        continue;
+    }
+
+    viderBuffer();
+
+    if (b < 1 || b > 4) {
+        printf("Mauvaise entree, recommencez.\n");
+    }
+} while (b < 1 || b > 4);
+
     if(b<4){
    afficher_pyramide_categorie(l, b);
    }
