@@ -2,60 +2,66 @@
 #define CRASH_DATA_H
 
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 typedef struct victime {
-    int type;
-    int genre;
-    int age;
-    int gravite;
-    struct victime *suivant;
+int age;
+int genre;
+int gravite;
+int type;
+struct victime *suivant;
 } victime;
 
 typedef struct voiture {
-    char* id;
-    int purpose;
-    victime *victimes;
-    struct voiture *suivant;
+char *id;
+int purpose;
+victime *victimes;
+struct voiture *suivant;
 } voiture;
 
 typedef struct noeud {
-    char* cle;
-    voiture *voitures;
-    int equilibre;
-    struct noeud *gauche;
-    struct noeud *droite;
+char *cle;
+voiture *voitures;
+int equilibre;
+struct noeud *gauche;
+struct noeud *droite;
 } noeud;
 
-// Creation 
-victime *creevictime();
-voiture *creevoiture();
+/* Création */
+victime *creevictime(void);
+voiture *creevoiture(void);
 noeud *creenoeud(char *cle);
 
-//AVL 
-int hauteur(noeud *a);
-int calculEquilibre(noeud *a);
+/* Recherche */
+voiture *rechercheVoiture(voiture *v, char *id);
 noeud *rechercheAVL(noeud *a, char *cle);
+noeud *rechercheOuCree(noeud *a, voiture v);
 
-// Rotations 
+/* AVL */
+int hauteur(noeud *a);
 noeud *rotationDroite(noeud *a);
 noeud *rotationGauche(noeud *a);
 noeud *doubleRotationDroite(noeud *a);
 noeud *doubleRotationGauche(noeud *a);
-
-// Equilibrage 
 noeud *equilibrageAVL(noeud *a);
-
-// Insertion et suppression 
 noeud *insertionAVL(noeud *a, char *cle, voiture *v);
-noeud *minimumAVL(noeud *a);
-noeud *maximumAVL(noeud *a);
-noeud *suppressionAVL(noeud *a, char *cle);
 
-// Liberation 
-void libererVictimes(victime *v);
+/* Libération mémoire */
 void libererVoitures(voiture *v);
+void libererVictimes(victime *v);
 void libererAVL(noeud *a);
+
+/* Données des accidents */
+noeud *crash_data(FILE *f);
+
+/* Saisie et affichage */
+int lireChiffres(char *message, char *chaine, int taille, int max);
+
+char *texteGenre(int genre);
+char *texteGravite(int gravite);
+char *texteTypeUsager(int type);
+char *textePurpose(int purpose);
+
+void afficherAccident(noeud *a);
+void consulterAccident(noeud *arbre);
 
 #endif
