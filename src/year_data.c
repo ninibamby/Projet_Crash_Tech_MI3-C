@@ -26,9 +26,13 @@ for (int i = 0; i<MAX; i++){
 
     while ((data = recup_data(f)) != NULL) {
 int case = data->year-2005;
+      if (case<20 && case>0){
 ajoutertab(tab[case], data->sevirity);
     }
-
+      free(data);
+    }
+close(csv);
+  }
 
 
 
