@@ -84,8 +84,37 @@ strcpy(dernierid, data->collision_id);
 }
 
 
-void afficher(stats_annee tab[MAX], int annee){
-  
+void afficher_stats(stats_annee tab[MAX], int annee) {
+
+    int indice = annee - 2005;
+
+    printf("\n");
+    printf(BLEU "================================================\n" RESET);
+    printf(CYAN "          STATISTIQUES DES ACCIDENTS\n" RESET);
+    printf(BLEU "================================================\n" RESET);
+
+    printf(JAUNE "                  ANNEE : %d\n" RESET, annee);
+
+    printf(BLEU "------------------------------------------------\n" RESET);
+
+    printf("  Nombre total d'accidents  : " CYAN "%10d\n" RESET,
+           tab[indice].nb_accident);
+
+    printf("  Nombre de morts           : " ROUGE "%10d\n" RESET,
+           tab[indice].nb_mort);
+
+    printf("  Blesses graves            : " JAUNE "%10d\n" RESET,
+           tab[indice].nb_blesses_grave);
+
+    printf("  Blesses legers            : " VERT "%10d\n" RESET,
+           tab[indice].nb_blesses_leger);
+
+    printf("  Personnes indemnes        : " CYAN "%10d\n" RESET,
+           tab[indice].nb_indemne);
+
+    printf(BLEU "================================================\n" RESET);
+    printf("\n");
+}
 
 
 
