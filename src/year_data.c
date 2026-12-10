@@ -117,7 +117,69 @@ void afficher_stats(stats_annee tab[MAX], int annee) {
 }
 
 
+void menu_year(stats_annee tab[MAX]) {
 
+    int choix;
+    int continuer = 1;
+
+    while (continuer) {
+
+        printf("\n");
+        printf(BLEU "============================================\n" RESET);
+        printf(CYAN "          CRASHTECH - YEAR DATA\n" RESET);
+        printf(BLEU "============================================\n" RESET);
+
+        printf("\n");
+        printf("  1. Consulter les statistiques d'une annee\n");
+        printf("  2. Quitter\n");
+        printf("\n");
+
+        printf(JAUNE "Votre choix : " RESET);
+
+        if (scanf("%d", &choix) != 1) {
+            printf(ROUGE "\nErreur : veuillez entrer un nombre.\n" RESET);
+            viderBuffer();
+            continue;
+        }
+
+        switch (choix) {
+
+            case 1: {
+                int annee;
+
+                printf("\n");
+                printf(CYAN "Entrez une annee entre 2005 et 2024 : " RESET);
+
+                if (scanf("%d", &annee) != 1) {
+                    printf(ROUGE "\nErreur : saisie invalide.\n" RESET);
+                    viderBuffer();
+                    break;
+                }
+
+                viderBuffer();
+
+                if (annee >= 2005 && annee <= 2024) {
+                    afficher_stats(tab, annee);
+                }
+                else {
+                    printf(ROUGE "\nErreur : annee invalide !\n" RESET);
+                    printf("Veuillez choisir une annee entre 2005 et 2024.\n");
+                }
+
+                break;
+            }
+
+            case 2:
+                printf(VERT "\nMerci d'avoir utilise CrashTech !\n" RESET);
+                continuer = 0;
+                break;
+
+            default:
+                printf(ROUGE "\nChoix invalide. Reessayez.\n" RESET);
+                break;
+        }
+    }
+}
 
 
 
