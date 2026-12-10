@@ -216,9 +216,11 @@ noeud *rechercheOuCree(noeud *a, voiture v) {       //rechrche si le noeud exist
     return creenoeud(v.id);
 }
 
-noeud *insertionAVL(noeud *a, char *cle, voiture *v) {
+
+noeud *insertionAVL(noeud *a, char *cle, voiture *v, int *h) {
 
     if (a == NULL) {
+        *h = 1;
         a = creenoeud(cle);
         a->voitures = v;
         return a;
@@ -226,17 +228,33 @@ noeud *insertionAVL(noeud *a, char *cle, voiture *v) {
 
     int comparaison = strcmp(cle, a->cle);
 
-    if (comparaison < 0){
-        a->gauche = insertionAVL(a->gauche, cle, v);
+    if (comparaison < 0) {
+        a->gauche = insertionAVL(a->gauche, cle, v, h);
+        *h = -*h;
     }
-    else if (comparaison > 0){
-        a->droite = insertionAVL(a->droite, cle, v);
+    else if (comparaison > 0) {
+        a->droite = insertionAVL(a->droite, cle, v, h);
     }
-    else{
+    else {
+        *h = 0;
         return a;
     }
-    a->equilibre = hauteur(a->droite) - hauteur(a->gauche);
-    return equilibrageAVL(a);
+
+    if (*h != 0) {
+
+        a->equilibre = a->equilibre + *h;
+
+        a = equilibrageAVL(a);
+
+        if (a->equilibre == 0) {
+            *h = 0;
+        }
+        else {
+            *h = 1;
+        }
+    }
+
+    return a;
 }
 
 noeud *crash_data(FILE *f) {
@@ -275,8 +293,10 @@ noeud *crash_data(FILE *f) {
 
             v->purpose = data->purpose;
             v->victimes = vic;
+            
+            int h=0;
 
-            arbre = insertionAVL(arbre, cle, v);
+            arbre = insertionAVL(arbre, cle, v,&h);
         }
 
         else if (v == NULL) {
