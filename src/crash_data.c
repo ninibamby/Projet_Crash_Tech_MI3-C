@@ -507,12 +507,17 @@ void consulterAccident(noeud *arbre){
 
             printf("Votre choix : ");
 
-            scanf("%d", &choix);
-
+            if ( scanf("%d", &choix) != 1){
+         		printf("Veuillez saisir un nombre.\n");
+        		viderBuffer();
+        		choix=0;
+        		continue;
+	        }
+	
+	        viderBuffer();
             if (choix != 1 && choix != 2) {
 
                 printf("Veuillez saisir 1 ou 2.\n");
-
             }
 
         } while (choix != 1 && choix != 2);
