@@ -11,7 +11,7 @@
 
 
 typedef struct stats_annee{
-  int nb_accident;
+  int nb_accidents;
   int nb_mort;
   int nb_blesses_grave;
   int nb_blesses_leger;
@@ -25,6 +25,7 @@ for (int i = 0; i<MAX; i++){
   tab[i].nb_blesses_grave = 0;
   tab[i].nb_blesses_leger = 0;
   tab[i].nb_indemne = 0;
+}
 }
 
 void ajoutertab(stats_annee *tab, int severity){
@@ -41,7 +42,8 @@ case 3 :
   break;
 case 4 :
   tab->nb_blesses_leger++;
-  brerak;
+  break;
+  
 default : 
   return;
 }
