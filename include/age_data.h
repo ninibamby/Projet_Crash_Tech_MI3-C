@@ -24,7 +24,7 @@ void afficher_pyramide_age_par_genre(liste *l);
 void afficher_pyramide_par_type(liste *l);
 void afficher_pyramide_categorie(liste *l, int categorie);
 
-void choisir_pyramide(void);
-void viderBuffer(void);
+void choisir_pyramide(liste*l);
+void viderBuffer();
 
 #endif
