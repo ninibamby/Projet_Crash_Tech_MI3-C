@@ -2,6 +2,7 @@
 #define CRASH_DATA_H
 
 #include <stdio.h>
+#include "csv.h"
 
 typedef struct victime {
 int age;

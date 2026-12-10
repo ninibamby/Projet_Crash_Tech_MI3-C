@@ -1,6 +1,8 @@
-#include<stdio.h>
-#include<stdlib.h>
-#include<string.h>
+#include "year_data.h"
+#include <stdlib.h>
+#include <string.h>
+
+
 #define MAX 20
 #define BLEU    "\033[1;34m"
 #define CYAN    "\033[1;36m"
