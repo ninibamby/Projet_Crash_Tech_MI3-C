@@ -10,15 +10,39 @@ typedef struct stats_annee{
   int nb_indemne;
 }stats_annee;
 
-void initialiser_tableau(stats_anne tab[MAX]){
-for (int i = 0; i<=MAX; i++){
+void initialiser_tableau(stats_annee tab[MAX]){
+for (int i = 0; i<MAX; i++){
   tab[i].nb_accidents = 0;
   tab[i].nb_mort = 0;
   tab[i].nb_blesses_grave = 0;
-  tab[i]
+  tab[i].nb_blesses_leger = 0;
+  tab[i].nb_indemne = 0;
 }
 
+void ajoutertab(stats_annee tab[a], int severity){
+switch case(severity) :
+case 1 :
 
+
+
+
+
+
+
+
+void annee_data(FILE *f, stats_annee tab[MAX]) {
+
+    CsvData *data;
+
+    while ((data = recup_data(f)) != NULL) {
+int case = data->year-2005;
+      if (case<20 && case>0){
+ajoutertab(tab[case], data->sevirity);
+    }
+      free(data);
+    }
+close(csv);
+  }
 
 
 
