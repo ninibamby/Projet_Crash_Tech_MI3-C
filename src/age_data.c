@@ -642,8 +642,6 @@ do {
     }
 } while (valide == 0);
 
-
-viderBuffer();
     
     if (a==1){
         printf("\n" CYAN "Choisissez un type d'usager :\n" RESET);
@@ -739,8 +737,8 @@ do{
     }
     else {
         viderBuffer();
-        if (b < 1 || b > 2) {
-            printf("Veuillez saisir 1 ou 2.\n");
+        if (continuer != 0 && continuer != 1) {
+        printf("Veuillez saisir 0 ou 1.\n");
         }
         else {
             valide = 1;
