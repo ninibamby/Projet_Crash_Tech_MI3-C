@@ -209,9 +209,9 @@ void afficher_pyramide_age_par_genre(liste *l) {
     printf("\n========== PYRAMIDE DES AGES PAR GENRE ==========\n");
     printf("Total femmes : %d | Total hommes : %d\n\n",
            total_femme, total_homme);
- for (int i = 0; i < 50 ; i++)
+ for (int i = 0; i < 44 ; i++)
             printf(" ");
-    printf("FEMMES | AGE | HOMMES\n", );
+    printf("FEMMES| AGE |HOMMES\n");
 
     courant = l->premier;
 
@@ -623,6 +623,7 @@ void choisir_pyramide(liste *l){
 
     scanf("%d", &a);
     
+    if (a==1){
         printf("\n" CYAN "Choisissez un type d'usager :\n" RESET);
         printf(VERT "  1." RESET " Conducteurs\n");
         printf(BLEU "  2." RESET " Passagers\n");
