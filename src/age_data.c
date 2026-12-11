@@ -651,7 +651,7 @@ viderBuffer();
         printf(BLEU "  2." RESET " Passagers\n");
         printf(JAUNE "  3." RESET " Piétons\n");
 
-valide=0
+valide=0;
 
 do{
       printf(BLANC "\nVotre choix : " RESET); 
@@ -689,7 +689,7 @@ afficher_pyramide_par_type(l);
         printf(VERT "  4." RESET " Tous les genres\n");
 
 
-valide=0
+valide=0;
 
 do{
       printf(BLANC "\nVotre choix : " RESET); 
@@ -727,6 +727,9 @@ afficher_pyramide_age_par_genre(l);
     printf("\n" CYAN "Voulez-vous consulter d'autres donnees ?\n" RESET);
     printf(VERT "  1. Oui\n" RESET);
     printf(ROUGE "  0. Non\n" RESET);
+
+valide=0;
+
 do{
       printf(BLANC "\nVotre choix : " RESET); 
 
