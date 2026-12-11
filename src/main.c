@@ -31,8 +31,8 @@ int main(int argc, char *argv[])
 
 
     /* MODE YEAR_DATA */
-    if (strcmp(argv[1], "YEAR_DATA") == 0)
-    {
+    if (strcmp(argv[1], "YEAR_DATA") == 0){
+
         stats_annee tab[maxe];
 
         initialiser_tableau(tab);
@@ -54,8 +54,6 @@ int main(int argc, char *argv[])
 
         age_data(f, &l);
 
-        fclose(f);
-
         choisir_pyramide(&l);
 
         liberer_liste(&l);
@@ -69,16 +67,14 @@ int main(int argc, char *argv[])
 
         arbre = crash_data(f);
 
-        fclose(f);
-
         consulterAccident(arbre);
 
     }
 
 
     /* MODE INCONNU */
-    else
-    {
+    else{
+
         printf("Erreur : mode inconnu '%s'\n", argv[1]);
         printf("Modes disponibles : YEAR_DATA, AGE_DATA, CRASH_DATA\n");
 
