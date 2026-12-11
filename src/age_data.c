@@ -554,7 +554,6 @@ void afficher_pyramide_categorie(liste *l, int categorie) {
 
     // Titre
     switch (categorie) {
-
         case 1: printf("\nPYRAMIDE DES HOMMES\n"); break;
         case 2: printf("\nPYRAMIDE DES FEMMES\n"); break;
         case 3: printf("\nPYRAMIDE DU GENRE INCONNU\n"); break;
@@ -614,22 +613,64 @@ void choisir_pyramide(liste *l){
         printf(BLANC "             Repartition par age\n\n" RESET);
 
   int a, b;
+  int continuer = 1;
+
+  while (continuer == 1){
 
         printf(CYAN "Que souhaitez-vous afficher ?\n" RESET);
         printf(VERT "  1." RESET " Type d'usager\n");
         printf(MAGENTA "  2." RESET " Genre\n");
         printf(JAUNE "  3." RESET " Toutes les statistiques\n");
-        printf(BLANC "\nVotre choix : " RESET);
 
-    scanf("%d", &a);
+int valide=0;
+
+do {
+ printf(BLANC "\nVotre choix : " RESET);
+
+    if (scanf("%d", &a) != 1) {
+        printf("Saisie invalide ! Veuillez recommencer.\n");
+        viderBuffer();
+    }
+    else {
+        viderBuffer();
+        if (a < 1 || a > 3) {
+            printf("Veuillez saisir 1 ou 2.\n");
+        }
+        else {
+            valide = 1;
+        }
+    }
+} while (valide == 0);
+
+
+viderBuffer();
     
     if (a==1){
         printf("\n" CYAN "Choisissez un type d'usager :\n" RESET);
         printf(VERT "  1." RESET " Conducteurs\n");
         printf(BLEU "  2." RESET " Passagers\n");
         printf(JAUNE "  3." RESET " Piétons\n");
-        printf(MAGENTA "  4." RESET " Tous les types\n");
-        printf(BLANC "\nVotre choix : " RESET);    scanf("%d", &b);
+
+valide=0
+
+do{
+      printf(BLANC "\nVotre choix : " RESET); 
+
+    if (scanf("%d", &b) != 1) {
+        printf("Saisie invalide ! Veuillez recommencer.\n");
+        viderBuffer();
+    }
+    else {
+        viderBuffer();
+        if (b < 1 || b > 3) {
+            printf("Veuillez saisir 1 ou 2.\n");
+        }
+        else {
+            valide = 1;
+        }
+    }
+} while (valide == 0);
+
 
     b+=3;
    if(b<7){
@@ -638,7 +679,7 @@ void choisir_pyramide(liste *l){
    else if (b==7){
 afficher_pyramide_par_type(l);
    }
-             }
+            }
    else if(a==2){
 
         printf("\n" CYAN "Choisissez un genre :\n" RESET);
@@ -646,8 +687,29 @@ afficher_pyramide_par_type(l);
         printf(MAGENTA "  2." RESET " Femmes\n");
         printf(JAUNE "  3." RESET " Genre inconnu\n");
         printf(VERT "  4." RESET " Tous les genres\n");
-        printf(BLANC "\nVotre choix : " RESET);   scanf("%d", &b);
 
+
+valide=0
+
+do{
+      printf(BLANC "\nVotre choix : " RESET); 
+
+    if (scanf("%d", &b) != 1) {
+        printf("Saisie invalide ! Veuillez recommencer.\n");
+        viderBuffer();
+    }
+    else {
+        viderBuffer();
+        if (b < 1 || b > 4) {
+            printf("Veuillez saisir 1 ou 2.\n");
+        }
+        else {
+            valide = 1;
+        }
+    }
+} while (valide == 0);
+
+        
     if(b<4){
    afficher_pyramide_categorie(l, b);
    }
@@ -659,6 +721,32 @@ afficher_pyramide_age_par_genre(l);
     // Affichage des statistiques
    else{
     afficher_pyramide_age(l);
+
+    // Demander si l'utilisateur souhaite continuer
+
+    printf("\n" CYAN "Voulez-vous consulter d'autres donnees ?\n" RESET);
+    printf(VERT "  1. Oui\n" RESET);
+    printf(ROUGE "  0. Non\n" RESET);
+do{
+      printf(BLANC "\nVotre choix : " RESET); 
+
+    if (scanf("%d", &continuer) != 1) {
+        printf("Saisie invalide ! Veuillez recommencer.\n");
+        viderBuffer();
+    }
+    else {
+        viderBuffer();
+        if (b < 1 || b > 2) {
+            printf("Veuillez saisir 1 ou 2.\n");
+        }
+        else {
+            valide = 1;
+        }
+    }
+} while (valide == 0);
+
+
+   }
 }
 }
 
