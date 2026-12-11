@@ -561,7 +561,7 @@ void afficher_pyramide_categorie(liste *l, int categorie) {
     // Titre
     switch (categorie) {
         case 1: printf(CYAN "\n============== " MAGENTA "PYRAMIDE DES HOMMES" CYAN " ===============\n"RESET); break;
-        case 2: printf(CYAN "\n============== " MAGENTA "PYRAMIDE DES FEMMES" CYAN "===============\n"RESET); break;
+        case 2: printf(CYAN "\n============== " MAGENTA "PYRAMIDE DES FEMMES" CYAN " ===============\n"RESET); break;
         case 3: printf(CYAN "\n=========== " MAGENTA "PYRAMIDE DU GENRE INCONNU" CYAN " ============\n"RESET); break;
         case 4: printf(CYAN "\n============ " MAGENTA "PYRAMIDE DES CONDUCTEURS" CYAN " ============\n"RESET); break;
         case 5: printf(CYAN "\n============= " MAGENTA "PYRAMIDE DES PASSAGERS" CYAN " =============\n"RESET); break;
