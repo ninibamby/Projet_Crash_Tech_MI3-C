@@ -205,8 +205,8 @@ void afficher_pyramide_age_par_genre(liste *l) {
 
         courant = courant->suivant;
     }
-
-    printf("\n========== PYRAMIDE DES AGES PAR GENRE ==========\n");
+    printf("\n");
+    printf(CYAN "========== " MAGENTA "PYRAMIDE DES AGES PAR GENRE" CYAN " ===========\n");
     printf("Total femmes : %d | Total hommes : %d\n\n",
            total_femme, total_homme);
  for (int i = 0; i < 44 ; i++)
@@ -231,13 +231,13 @@ void afficher_pyramide_age_par_genre(liste *l) {
             printf(" ");
 
         for (int i = 0; i < nb_etoiles_femme; i++)
-            printf("*");
+            printf( MAGENTA "*" RESET );
 
         printf("| %3d | ", courant->age);
 
         // Hommes a droite
         for (int i = 0; i < nb_etoiles_homme; i++)
-            printf("*");
+            printf( BLEU "*" RESET );
 
         printf("\n");
 
@@ -245,7 +245,8 @@ void afficher_pyramide_age_par_genre(liste *l) {
     }
 
     // Genres inconnus
-    printf("\n========== GENRE INCONNU ==========\n");
+    printf("\n");
+    printf(CYAN "================= " MAGENTA "GENRE INCONNU" CYAN " ==================\n");
     printf("Total : %d\n\n", total_inconnu);
 
     if (total_inconnu == 0) {
@@ -329,7 +330,8 @@ void afficher_pyramide_par_type(liste *l) {
     }
 
     // Conducteurs
-    printf("\n========== PYRAMIDE DES CONDUCTEURS ==========\n");
+    printf("\n");
+    printf(CYAN "============ " MAGENTA "PYRAMIDE DES CONDUCTEURS" CYAN " ============\n"); 
     printf("Total : %d\n\n", total_conducteurs);
 
     courant = l->premier;
@@ -352,7 +354,8 @@ void afficher_pyramide_par_type(liste *l) {
     }
 
    
-    printf("\n========== PYRAMIDE DES PASSAGERS ==========\n");
+    printf("\n");
+    printf(CYAN "============= " MAGENTA "PYRAMIDE DES PASSAGERS" CYAN " =============\n"); 
     printf("Total : %d\n\n", total_passagers);
 
     courant = l->premier;
@@ -375,7 +378,8 @@ void afficher_pyramide_par_type(liste *l) {
     }
 
     
-    printf("\n========== PYRAMIDE DES PIETONS ==========\n");
+    printf("\n");
+    printf(CYAN "============== " MAGENTA "PYRAMIDE DES PIETONS" CYAN " ==============\n"); 
     printf("Total : %d\n\n", total_pietons);
 
     courant = l->premier;
@@ -398,7 +402,8 @@ void afficher_pyramide_par_type(liste *l) {
     }
 
     // Types inconnus
-    printf("\n========== PYRAMIDE DES TYPES INCONNUS ==========\n");
+    printf("\n");
+    printf(CYAN "========== " MAGENTA "PYRAMIDE DES TYPES INCONNUS" CYAN " ===========\n");     
     printf("Total : %d\n\n", total_inconnu);
 
     courant = l->premier;
@@ -457,7 +462,8 @@ void afficher_pyramide_age(liste *l) {
         return;
     }
 
-    printf("\n========== PYRAMIDE DES AGES ==========\n");
+    printf("\n");
+    printf(CYAN "=============== " MAGENTA "PYRAMIDE DES AGES" CYAN " ================\n");         
     printf("Total des victimes : %d\n\n", total);
 
     courant = l->premier;
@@ -554,12 +560,12 @@ void afficher_pyramide_categorie(liste *l, int categorie) {
 
     // Titre
     switch (categorie) {
-        case 1: printf("\nPYRAMIDE DES HOMMES\n"); break;
-        case 2: printf("\nPYRAMIDE DES FEMMES\n"); break;
-        case 3: printf("\nPYRAMIDE DU GENRE INCONNU\n"); break;
-        case 4: printf("\nPYRAMIDE DES CONDUCTEURS\n"); break;
-        case 5: printf("\nPYRAMIDE DES PASSAGERS\n"); break;
-        case 6: printf("\nPYRAMIDE DES PIETONS\n"); break;
+        case 1: printf(CYAN "\n============== " MAGENTA "PYRAMIDE DES HOMMES" CYAN " ===============\n"RESET); break;
+        case 2: printf(CYAN "\n============== " MAGENTA "PYRAMIDE DES FEMMES" CYAN "===============\n"RESET); break;
+        case 3: printf(CYAN "\n=========== " MAGENTA "PYRAMIDE DU GENRE INCONNU" CYAN " ============\n"RESET); break;
+        case 4: printf(CYAN "\n============ " MAGENTA "PYRAMIDE DES CONDUCTEURS" CYAN " ============\n"RESET); break;
+        case 5: printf(CYAN "\n============= " MAGENTA "PYRAMIDE DES PASSAGERS" CYAN " =============\n"RESET); break;
+        case 6: printf(CYAN "\n============== " MAGENTA "PYRAMIDE DES PIETONS" CYAN " ==============\n"RESET); break;
     }
 
     printf("Total : %d\n\n", total);
