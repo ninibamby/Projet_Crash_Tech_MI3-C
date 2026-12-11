@@ -209,8 +209,9 @@ void afficher_pyramide_age_par_genre(liste *l) {
     printf("\n========== PYRAMIDE DES AGES PAR GENRE ==========\n");
     printf("Total femmes : %d | Total hommes : %d\n\n",
            total_femme, total_homme);
-
-    printf("%-51s| AGE | HOMMES\n", "FEMMES");
+ for (int i = 0; i < 50 ; i++)
+            printf(" ");
+    printf("FEMMES | AGE | HOMMES\n", );
 
     courant = l->premier;
 
