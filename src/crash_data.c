@@ -290,7 +290,7 @@ noeud *crash_data(FILE *f) {
         }
         vic = creevictime();
 
-        vic->age = data->year - data->birth_year;
+        vic->age = data->birth_year;
         vic->genre = data->gender;
         vic->gravite = data->severity;
         vic->type = data->user_type;
