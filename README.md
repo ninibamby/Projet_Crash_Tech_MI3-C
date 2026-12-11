@@ -27,19 +27,19 @@ make
 ### Lancer les statistiques par année
 
 ```bash
-./crashTech YEAR_DATA data.csv
+./CrashTech YEAR_DATA data.csv
 ```
 
 ### Lancer les statistiques par âge
 
 ```bash
-./crashTech AGE_DATA data.csv
+./CrashTech AGE_DATA data.csv
 ```
 
 ### Consulter les accidents
 
 ```bash
-./crashTech CRASH_DATA data.csv
+./CrashTech CRASH_DATA data.csv
 ```
 
 ### Nettoyer les fichiers compilés

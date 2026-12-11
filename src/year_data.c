@@ -145,7 +145,6 @@ void menu_year(stats_annee tab[maxe]) {
                     break;
                 }
 
-                viderBuffer();
 
                 if (annee >= 2005 && annee <= 2024) {
                     afficher_stats(tab, annee);
