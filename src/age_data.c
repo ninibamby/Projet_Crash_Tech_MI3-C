@@ -661,7 +661,7 @@ do{
     else {
         viderBuffer();
         if (b < 1 || b > 3) {
-            printf("Veuillez saisir 1 ou 2.\n");
+            printf("Veuillez saisir 1, 2 ou 3.\n");
         }
         else {
             valide = 1;
@@ -699,7 +699,7 @@ do{
     else {
         viderBuffer();
         if (b < 1 || b > 4) {
-            printf("Veuillez saisir 1 ou 2.\n");
+            printf("Veuillez saisir 1, 2, 3 ou 4.\n");
         }
         else {
             valide = 1;
@@ -719,13 +719,13 @@ afficher_pyramide_age_par_genre(l);
     // Affichage des statistiques
    else{
     afficher_pyramide_age(l);
-
+   }
     // Demander si l'utilisateur souhaite continuer
 
     printf("\n" CYAN "Voulez-vous consulter d'autres donnees ?\n" RESET);
     printf(VERT "  1. Oui\n" RESET);
     printf(ROUGE "  0. Non\n" RESET);
-
+   
 valide=0;
 
 do{
@@ -747,7 +747,7 @@ do{
 } while (valide == 0);
 
 
-   }
+   
 }
 }
 
