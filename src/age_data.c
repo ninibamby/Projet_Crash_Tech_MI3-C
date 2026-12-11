@@ -604,16 +604,32 @@ void afficher_pyramide_categorie(liste *l, int categorie) {
 }
 
 void choisir_pyramide(liste *l){
+
+        printf(CYAN "\n");
+        printf(CYAN "====================================================\n");
+        printf(MAGENTA "                    A G E   D A T A\n");
+        printf(CYAN "====================================================\n" RESET);
+
+        printf(JAUNE "          Analyse statistique des victimes\n" RESET);
+        printf(BLANC "             Repartition par age\n\n" RESET);
+
   int a, b;
-printf("voulez vous afficher par : 1.type 2.genre 3.tout\n");
+
+        printf(CYAN "Que souhaitez-vous afficher ?\n" RESET);
+        printf(VERT "  1." RESET " Type d'usager\n");
+        printf(MAGENTA "  2." RESET " Genre\n");
+        printf(JAUNE "  3." RESET " Toutes les statistiques\n");
+        printf(BLANC "\nVotre choix : " RESET);
+
     scanf("%d", &a);
     
+        printf("\n" CYAN "Choisissez un type d'usager :\n" RESET);
+        printf(VERT "  1." RESET " Conducteurs\n");
+        printf(BLEU "  2." RESET " Passagers\n");
+        printf(JAUNE "  3." RESET " Piétons\n");
+        printf(MAGENTA "  4." RESET " Tous les types\n");
+        printf(BLANC "\nVotre choix : " RESET);    scanf("%d", &b);
 
-
-
-
-if (a==1){ printf("voulez vous 1.conducteurs 2.passagers 3.piétons 4.tous les types\n");
-    scanf("%d", &b);
     b+=3;
    if(b<7){
    afficher_pyramide_categorie(l, b);
@@ -623,8 +639,14 @@ afficher_pyramide_par_type(l);
    }
              }
    else if(a==2){
-  printf("voulez vous 1.hommes 2. femmes 3.genre_inconnu 4.Tous les genres \n");
-   scanf("%d", &b);
+
+        printf("\n" CYAN "Choisissez un genre :\n" RESET);
+        printf(BLEU "  1." RESET " Hommes\n");
+        printf(MAGENTA "  2." RESET " Femmes\n");
+        printf(JAUNE "  3." RESET " Genre inconnu\n");
+        printf(VERT "  4." RESET " Tous les genres\n");
+        printf(BLANC "\nVotre choix : " RESET);   scanf("%d", &b);
+
     if(b<4){
    afficher_pyramide_categorie(l, b);
    }
