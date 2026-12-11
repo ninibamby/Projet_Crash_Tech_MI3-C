@@ -39,8 +39,6 @@ int main(int argc, char *argv[])
 
         annee_data(f, tab);
 
-        fclose(f);
-
         menu_year(tab);
     }
 
