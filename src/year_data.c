@@ -5,6 +5,15 @@
 
 
 
+typedef struct stats_annee{
+  int nb_accident;
+  int nb_mort;
+  int nb_blesses_grave;
+  int nb_blesses_leger;
+  int nb_indemne;
+ 
+}stats_annee;
+
 void initialiser_tableau(stats_annee tab[maxe]){
 for (int i = 0; i<maxe; i++){
   tab[i].nb_accident = 0;
@@ -12,9 +21,9 @@ for (int i = 0; i<maxe; i++){
   tab[i].nb_blesses_grave = 0;
   tab[i].nb_blesses_leger = 0;
   tab[i].nb_indemne = 0;
-}
-}
 
+}
+}
 void ajoutertab(stats_annee *tab, int severity){
 
   switch (severity){
@@ -30,23 +39,15 @@ case 3 :
 case 4 :
   tab->nb_blesses_leger++;
   break;
-  
 default : 
   return;
 }
 }
 
-
-
-
-
-
 void annee_data(FILE *f, stats_annee tab[maxe]) {
 
     CsvData *data;
-
-    char dernierid[20] = "";
-    int derniere_annee = -1;
+   
 
     while ((data = recup_data(f)) != NULL) {
 
@@ -56,18 +57,23 @@ if (indice >= 0 && indice < maxe) {
 
             ajoutertab(&tab[indice], data->severity);
 
-if (strcmp(dernierid, data->collision_id) != 0
-                || data->year != derniere_annee) {
+ int id = atoi(data->collision_id);
 
-                tab[indice].nb_accident++;
-    }
+            if (id > tab[indice].nb_accident) {
+                tab[indice].nb_accident = id;
 
-strcpy(dernierid, data->collision_id);
- derniere_annee = data->year;
+
+}           
+
+
+    
+
+
    }
 
   free(data);
     }
+   
 
     close_csv(f);
 }
@@ -107,7 +113,7 @@ void afficher_stats(stats_annee tab[maxe], int annee) {
 
 
 void menu_year(stats_annee tab[maxe]) {
-    int annee;
+
     int choix;
     int continuer = 1;
 
@@ -134,7 +140,7 @@ void menu_year(stats_annee tab[maxe]) {
         switch (choix) {
 
             case 1: {
-                
+                int annee;
 
                 printf("\n");
                 printf(CYAN "Entrez une annee entre 2005 et 2024 : " RESET);
@@ -145,6 +151,7 @@ void menu_year(stats_annee tab[maxe]) {
                     break;
                 }
 
+             
 
                 if (annee >= 2005 && annee <= 2024) {
                     afficher_stats(tab, annee);
@@ -168,6 +175,7 @@ void menu_year(stats_annee tab[maxe]) {
         }
     }
 }
+
 
 
 
