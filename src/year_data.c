@@ -4,16 +4,6 @@
 
 
 
-
-typedef struct stats_annee{
-  int nb_accident;
-  int nb_mort;
-  int nb_blesses_grave;
-  int nb_blesses_leger;
-  int nb_indemne;
- 
-}stats_annee;
-
 void initialiser_tableau(stats_annee tab[maxe]){
 for (int i = 0; i<maxe; i++){
   tab[i].nb_accident = 0;
