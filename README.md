@@ -2,6 +2,14 @@
 
 Projet réalisé en langage C sous Linux.
 
+## Présentation du projet
+
+Crash Tech est un programme permettant d'analyser et de consulter des données d'accidents de la route à partir d'un fichier CSV.
+
+Il propose trois modes d'utilisation permettant d'étudier les accidents selon différentes approches : par année, par âge ou par consultation détaillée des accidents.
+
+Le projet utilise notamment des arbres AVL pour organiser et rechercher efficacement certaines données.
+
 ---
 
 ## Installation et lancement
@@ -60,53 +68,53 @@ make mrproper
 
 ## Organisation du projet
 
-```text
-Projet_Crash_Tech_MI3-C
- ┣ main.c
- ┣ csv.c
- ┣ csv.h
- ┣ age_data.c
- ┣ age_data.h
- ┣ year_data.c
- ┣ year_data.h
- ┣ crash_data.c
- ┣ crash_data.h
- ┣ Makefile
- ┗ README.md
-```
+### Fichiers sources (.c)
 
----
+- `main.c` : point d'entrée du programme.
+- `csv.c` : lecture et traitement des données CSV.
+- `age_data.c` : traitement des statistiques par âge.
+- `year_data.c` : traitement des statistiques par année.
+- `crash_data.c` : consultation et gestion des accidents.
 
-## Compilation utilisée
+### Fichiers d'en-tête (.h)
 
-- GCC
-- Linux
-- Make
+- `csv.h`
+- `age_data.h`
+- `year_data.h`
+- `crash_data.h`
 
-Options de compilation :
+### Autres fichiers
 
-```bash
--Wall -Wextra -g
-```
+- `Makefile` : automatisation de la compilation.
+- `README.md` : documentation du projet.
 
 ---
 
 ## Fonctionnalités
 
-- Analyse des données issues d'un fichier CSV
-- Statistiques par année
-- Statistiques par âge
-- Affichage des pyramides des âges
-- Consultation des accidents
-- Organisation des accidents avec des arbres AVL
-- Recherche de véhicules et d'accidents
-- Gestion dynamique des données
-- Libération de la mémoire
+### 1. YEAR_DATA — Statistiques par année
+
+- Analyse des accidents selon leur année.
+- Organisation et exploitation des données annuelles.
+- Affichage des statistiques correspondantes.
+
+### 2. AGE_DATA — Statistiques par âge
+
+- Analyse des accidents selon l'âge des personnes impliquées.
+- Calcul et affichage des statistiques par tranche d'âge.
+- Génération de pyramides des âges.
+
+### 3. CRASH_DATA — Consultation des accidents
+
+- Consultation des accidents enregistrés dans le fichier CSV.
+- Organisation des accidents à l'aide d'arbres AVL.
+- Recherche de véhicules et d'accidents.
+- Gestion dynamique des données.
+- Libération de la mémoire.
 
 ---
 
 ## Membres du projet
 
 - PAYET Nino
-- GIL-THELIER Valentin
 - BERTOULI Sifeddine
